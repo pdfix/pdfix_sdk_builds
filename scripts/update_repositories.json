@@ -99,6 +99,14 @@
             ]
         }
     ],
+    "merge_targets": [
+        {
+            "name": "templates",
+            "repo": "pdfix_sdk_example_templates",
+            "from": "main",
+            "to": "dev"
+        }
+    ],
     "versions_repo": {
         "repo": "pdfix-version-updates",
         "path": "v1/versions.json",

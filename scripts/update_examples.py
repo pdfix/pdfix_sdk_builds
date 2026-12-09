@@ -434,6 +434,58 @@ def process_example(ctx: Context, target: dict[str, Any]) -> Outcome:
     )
 
 
+def is_ancestor(ctx: Context, repo_dir: Path, ancestor: str, descendant: str) -> bool:
+    proc = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", ancestor, descendant],
+        check=False,
+        cwd=repo_dir,
+        env=ctx.env,
+        capture_output=True,
+    )
+    return proc.returncode == 0
+
+
+def process_merge(ctx: Context, target: dict[str, Any]) -> Outcome:
+    """Merge branch ``from`` into branch ``to`` of a repo (e.g. main -> dev).
+
+    Fast-forward when possible, otherwise a merge commit. A merge conflict is reported as
+    "skipped-merge-conflict" (nothing is pushed) so it is merged by hand.
+    """
+    name, repo = target["name"], target["repo"]
+    source, dest = target["from"], target["to"]
+    repo_dir = clone(ctx, repo)
+    for branch in (source, dest):
+        if not ctx.git(
+            repo_dir, "rev-parse", "--verify", "--quiet", f"origin/{branch}", check=False
+        ):
+            return Outcome(name, "skipped-no-branch", f"origin/{branch} not found")
+
+    src_ref, dest_ref = f"origin/{source}", f"origin/{dest}"
+    if is_ancestor(ctx, repo_dir, src_ref, dest_ref):
+        return Outcome(name, "skipped-already-merged", f"{dest} contains {source}")
+
+    ctx.git(repo_dir, "checkout", "--quiet", "-B", dest, dest_ref)
+    fast_forward = is_ancestor(ctx, repo_dir, dest_ref, src_ref)
+    try:
+        if fast_forward:
+            ctx.git(repo_dir, "merge", "--quiet", "--ff-only", src_ref)
+        else:
+            message = f"Merge {source} into {dest}"
+            ctx.git(repo_dir, "merge", "--quiet", "--no-edit", "-m", message, src_ref)
+    except RuntimeError as exc:
+        ctx.git(repo_dir, "merge", "--abort", check=False)
+        return Outcome(
+            name, "skipped-merge-conflict", f"{source} -> {dest} needs a manual merge: {exc}"
+        )
+
+    how = "fast-forward" if fast_forward else "merge commit"
+    detail = f"{source} -> {dest} ({how})"
+    if ctx.dry_run:
+        return Outcome(name, "would-merge", detail)
+    ctx.git(repo_dir, "push", "origin", dest)
+    return Outcome(name, "merged", detail)
+
+
 def process_versions_repo(ctx: Context, cfg: dict[str, Any]) -> Outcome:
     name = "versions.json"
     release = ctx.release
@@ -577,6 +629,9 @@ def cmd_run(args: argparse.Namespace) -> int:
     steps.append(
         ("versions.json", partial(process_versions_repo, ctx, config["versions_repo"]))
     )
+    steps += [
+        (t["name"], partial(process_merge, ctx, t)) for t in config.get("merge_targets", [])
+    ]
     steps += [(t["name"], partial(process_example, ctx, t)) for t in waiting]
 
     outcomes = []

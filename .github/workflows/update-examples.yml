@@ -1,5 +1,7 @@
 # Sets the exact SDK version of a published release in the example repos
 # (python, dotnet, java, cpp, npm) and in pdfix-version-updates/v1/versions.json.
+# It also merges main into dev in pdfix_sdk_example_templates (fast-forward or merge commit;
+# a merge conflict is reported in the job summary and needs a manual merge).
 #
 # The version comes from the GitHub Release (platform asset names
 # pdfix_sdk_<version>_<commit8>_<platform>.*), not from the git tag. Only upgrades are written;
@@ -86,6 +88,7 @@ jobs:
             pdfix_sdk_example_java
             pdfix_sdk_example_cpp
             pdfix_sdk_example_npm
+            pdfix_sdk_example_templates
             pdfix-version-updates
 
       - name: Update examples and versions.json
