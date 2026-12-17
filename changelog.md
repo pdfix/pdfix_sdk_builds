@@ -2,6 +2,123 @@
 
 # PDFix SDK
 
+## [10.1.0] - 2026-12-17
+
+### Highlights
+
+PDFix SDK 10.1 makes editing tagged documents more robust. Content inside reused graphics (Form XObjects) can now be edited one placement at a time, Fix Structure repairs far more tag tree problems, and a new PDFix Validation checks that the tags and the page content are linked correctly. Many fixes in this release come from our new automated testing on large sets of real-world documents.
+
+- **Edit one placement of a shared graphic.** A change inside a Form XObject that is painted several times now affects only the placement you edit.
+- **Fix Structure.** Fix Tag Tree is renamed to Fix Structure and repairs broken, duplicate and nested MCID links, leftover StructParents, duplicate tag IDs and empty tags.
+- **PDFix Validation.** A new action and API check the integrity of the tag tree, the content and the parent tree, and write a report in the veraPDF XML format.
+- **New actions.** Set Custom Metadata, Set Expansion Text and Set Tag Title.
+- **Faster.** Faster layout recognition, preflight of large documents, tag moves on large tag trees, and string access from all language bindings.
+
+### Accessibility and Tagging
+
+**New**
+- Content inside a Form XObject that is painted more than once is edited per placement. Tag As, selection actions, content mark edits, AutoTag, Fix Structure, Fix Structure Spaces and redaction give the edited placement its own copy and keep the structure of the other placements.
+
+**Fixed**
+- **Retagging.** Retagging content removes its original tag, keeps table rows and cells and other structure parts in place according to the PDF/UA nesting rules, and replaces only parent tags that it left empty. Tag As no longer slows down on pages with long runs of one MCID.
+- **MCIDs and the parent tree.** New MCIDs and ParentTree keys never collide with existing ones. Content after an artifact gets its own MCID, sequences nested in another tagged sequence are handled, and removing or moving content leaves no stale ParentTree entries or StructParent keys.
+- **Optional content and transparency.** Tag As, artifacting and removing marks keep `/OC` layers and other content marks. Transparency groups keep their alpha, and the transparency of soft masks and blend modes is detected.
+- **Annotations in the structure.** AddTags and Tag Annotations place a leftover annotation next to the content it overlaps most, or after the last block of its page. A tag that holds only an annotation is kept, and an annotation shared across pages gets the correct StructParent.
+- **Layout recognition.** Underline detection covers only the decorated characters and no longer joins separate underlines. Text pieces of figures and Form content are kept in the right reading order, and the most used font is detected more reliably.
+- Alternate text taken from a description tag above or below a figure no longer uses the figure's own parent or child tags.
+- Validation reports tagging left behind without a structure tree, and Fix Structure removes it.
+
+### Actions
+
+**New**
+- **Set Custom Metadata:** write a custom XMP property with its own namespace.
+- **Set Expansion Text** and **Set Tag Title:** set the `E` and `T` entries of matching tags.
+- **PDFix Validation:** check that the content, the structure tree and the parent tree are linked correctly, and save the result as a veraPDF XML report.
+- Fix Structure has a new option to fix duplicate tag IDs.
+- Split Content can split text at every match.
+- Insert Pages accepts `{folder}`, `{name}` and wildcards in the source file path, and paths with quotation marks.
+- PDF to HTML has Image Format and JPEG Quality options. HTML, EPUB and Markdown conversions use the same JPEG settings, with quality 80 by default.
+- Set Annotation Contents can take the Alt text of the parent tag.
+
+**Changed**
+- Fix Tag Tree is renamed to **Fix Structure**. It now repairs the whole tag tree, including MCID references to Form XObject content, nested MCIDs, an OBJR inside an MCID, and adjacent sequences with the same MCID. The Invalid tagged artifacts option has been removed.
+- Fix Parent Tree and Fix ID Tree are hidden in the action catalog. Fix Structure covers both.
+- Insert Pages uses 1-based page numbers like the other page actions.
+
+**Fixed**
+- Fix Structure Spaces fixes text inside Form XObjects and in right-to-left text, and keeps the text around removed spaces.
+- Flatten keeps hidden annotations, removes popups together with their parent, keeps the clip of a flattened Form, and no longer paints a Form twice.
+- Insert Pages keeps the tags of nested Forms, tag IDs and table headers, and no longer crashes on direct annotations or on a Form that paints itself.
+- Split keeps forms, links, popups and tags in the split parts.
+- Create Bookmarks no longer crashes with a tag update template, and appends child bookmarks correctly.
+- Fix Link Tag rewrites named destinations of link annotations.
+- Copy and paste of link annotations keeps GoTo structure destinations and page references, and no longer crashes on links that have only `/Dest` or `/AA`.
+- Actions never write whitespace-only text as Alt or annotation Contents.
+- EPUB export keeps the text of spans, links and headings.
+- TIFF export works again.
+- Progress no longer jumps back during long nested actions.
+
+**Removed**
+- Update Form XObjects (`clone_xobject`) and Clone Tag XObjects (`clone_tag_xobject`) have been removed, together with the `/PFIX_Atomic` key. Placements are now isolated automatically when you edit them.
+
+### Content and Saving
+
+**Fixed**
+- Rewritten page content keeps stroked open paths, the CTM of stroked text, small scale factors, default color spaces, horizontal scaling (`Tz`) and text position (`Td`).
+- Text clips are written so that the text is not painted twice.
+- ToUnicode maps are written with correct entry counts and keep surrogate pairs as one character.
+- Undo restores page content exactly, also inside Form XObjects, and removes an Info dictionary that the action created.
+- A document opened without an Info dictionary saves its new one.
+- R6-encrypted files whose `/Perms` does not match `/P` now open.
+- XMP metadata stays readable when a property is written both as an attribute and as an element.
+- A zero-size page area no longer fails with error 275.
+- Malformed PDF files are handled more safely when building object paths for validation.
+
+### Regular Expressions
+
+**Fixed**
+- `\w`, `\b` and case-insensitive matching are Unicode-aware on all platforms, including Windows, and `\b` works in templates again.
+- Option flags are read only from the `/pattern/flags` form.
+
+### JSON Export
+
+**New**
+- JSON export includes the expansion text (`E`) of structure elements.
+
+**Fixed**
+- JSON export is always valid UTF-8, also with unusual tag IDs, language values, PDF names and lone surrogates.
+- Form XObject content is listed under the page MCID that paints it.
+
+### API
+
+**New**
+- `PdfDoc::SaveValidationReport` checks the links between the content, the structure tree and the parent tree, and writes a veraPDF-style XML report.
+- `PdfPage::IsolateFormXObject` gives one placement of a shared Form XObject its own copy before you change an object inside it.
+- `PsAccountAuthorization::AuthorizeLease` authorizes the library with a short-lived, signed deployment lease.
+- New events `kEventStructElementWillRemove` and `kEventStructElementDidRemove`.
+
+**Changed**
+- String getters that fill a `wchar_t*` or `char*` buffer now return the full length of the string, like `snprintf`. At most `len` characters are copied, and a result larger than `len` means the buffer was too small. The copied characters are unchanged. If your C or C++ code uses the return value as the number of copied characters, check it. The generated language bindings are not affected.
+
+**Removed**
+- `PdsForm::GetAtomic` and `PdsForm::SetAtomic`.
+
+### Language Bindings
+
+**Changed**
+- The C++, C#, Java and Python wrappers read most strings in one call, which makes string access faster.
+
+### Performance
+
+- Faster layout recognition: table detection, section joining, text-line assembly and template rule evaluation.
+- Preflight of large documents samples the pages.
+- Faster Tag As, moving tags on large tag trees, removing Form placements, and finding leftover MCIDs during validation.
+- Faster text access and HTML derivation output.
+
+### General
+
+- Many fixes for crashes and edge cases found by automated testing on large sets of real-world documents.
+
 ## [10.0.1] - 2026-11-25
 
 ### Highlights
