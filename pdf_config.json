@@ -18,14 +18,13 @@
       "false"
     ],
     "rtl": false,
-    "@substructure_form_xobject<type>": "bool",
-    "@substructure_form_xobject<desc>": "Default for Form XObjects: false keeps the form as one object; true expands and tags inner content as separate structure elements.",
-    "@substructure_form_xobject<use>": "Override per-object in object_update when some forms should stay atomic and others should expose inner text and graphics.",
-    "@substructure_form_xobject<value>": [
+    "@form_xobject_atomic<type>": "bool",
+    "@form_xobject_atomic<desc>": "If true, Form XObjects are kept as a single object; if false, inner content is tagged as separate structure elements. When omitted, it is treated as false.",
+    "@form_xobject_atomic<use>": "Set true to force logos and decorative Forms to stay atomic. Leave unset or false to tag inside Forms. Override per-object in object_update.",
+    "@form_xobject_atomic<value>": [
       "true",
       "false"
     ],
-    "substructure_form_xobject": true,
     "@page_tag<type>": "string",
     "@page_tag<desc>": "Structure type name emitted for the page node when the engine wraps page content (e.g. NonStruct). If empty, children attach without an explicit page wrapper tag.",
     "@page_tag<use>": "Change only when your role map or downstream consumer expects a specific page-level standard type.",
@@ -100,9 +99,12 @@
         "@preflight_artifact_distance<desc>": "DBSCAN epsilon on the weighted preflight distance between header/footer or artifact samples across pages (same units as multivariate_distance output from alignment, size, and page-number terms).",
         "@preflight_artifact_distance<use>": "Larger values merge more loosely aligned repeats into one band; smaller values require tighter match and yield more clusters.",
         "preflight_artifact_distance": 0.7,
-        "@preflight_artifact_cluster_points<desc>": "Minimum DBSCAN cluster size (number of page samples) to accept a repeating header, footer, or artifact stripe. If 0, the engine uses about num_pages/10 as the default minimum.",
+        "@preflight_artifact_cluster_points<desc>": "Minimum DBSCAN cluster size (number of page samples) to accept a repeating header, footer, or artifact stripe. If 0, the engine uses about one tenth of the preflighted pages as the default minimum.",
         "@preflight_artifact_cluster_points<use>": "Higher values demand evidence on more pages before a band is confirmed; lower values catch short documents’ repeats but risk noise.",
         "preflight_artifact_cluster_points": 2,
+        "@preflight_max_pages<desc>": "Maximum number of pages the document preflight processes. A longer document is sampled: evenly spaced pages, each together with the next page, so odd and even pages are both covered. If 0, all pages are processed.",
+        "@preflight_max_pages<use>": "Lower it to make preflight of large documents faster; raise it, or set 0, when headers, footers or heading styles appear on a few pages only.",
+        "preflight_max_pages": 200,
         "@concurrent_threads<desc>": "Worker thread count for parallel pagemap steps (e.g. distance-matrix fills in image/label/section clustering). 0 lets the runtime pick an implementation default; 1 disables parallelism.",
         "@concurrent_threads<use>": "Use 0 on multi-core machines for speed; set 1 to debug determinism or reduce memory spikes; use a small cap (2–4) to limit load.",
         "concurrent_threads": 0,
@@ -277,12 +279,27 @@
         "@text_line_insert_elem_ratio<desc>": "Maximum vertical shift/overlap ratio allowed when inserting an element into a text line. The value is multiplied by the minimum font size.",
         "@text_line_insert_elem_ratio<use>": "Use this to control how strictly inline elements (like images, icons, or formulas) must align with the text baseline. Lower values enforce strict alignment (preventing merging of nearby lines), while higher values allow 'floating' elements to be accepted into the line.",        
         "text_line_insert_elem_ratio": 0.5,
+        "@text_line_detect_underline<desc>": "When 1, detect underlines from strokes below the text baseline. When 0, that detection is skipped. Strokes stay ordinary lines and no underline Span is created. Strikeout, subscript, and superscript detection are not affected.",
+        "@text_line_detect_underline<use>": "Set to 0 when rules or other strokes below the text are wrongly taken as underlines. Keep 1 to tag real underlines.",
+        "text_line_detect_underline": 1,
+        "@text_line_detect_strikeout<desc>": "When 1, detect strikeouts from strokes through the text body. When 0, that detection is skipped. Strokes stay ordinary lines and no strikeout Span is created. Underline, subscript, and superscript detection are not affected.",
+        "@text_line_detect_strikeout<use>": "Set to 0 when rules or other strokes through the text are wrongly taken as strikeouts. Keep 1 to tag real strikeouts.",
+        "text_line_detect_strikeout": 1,
         "@text_line_underline_distance<desc>": "Distance of the underline line and text baseline. Size in points.",
         "@text_line_underline_distance<use>": "Vertical offset between detected underline geometry and text baseline (points); adjust if underlines are missed or false positives appear.",
         "text_line_underline_distance": 2.6,
         "@text_line_underline_char_distance_ratio<desc>": "Distance of the underline line start/end point and character bounding box. The value is multiplied by line font size. Size in points.",
         "@text_line_underline_char_distance_ratio<use>": "Horizontal tolerance for aligning underline endpoints to character edges, as a ratio of line font size; tighten if underline segments attach to wrong words.",
         "text_line_underline_char_distance_ratio": 0.1,
+        "@text_line_strikeout_min_ratio<desc>": "Lower edge of the vertical band (as a ratio of line font size above the text baseline) where a horizontal stroke still counts as strikeout.",
+        "@text_line_strikeout_min_ratio<use>": "Raise if underlines or baseline noise are classified as strikeout; lower if low strikeouts through the glyph body are missed.",
+        "text_line_strikeout_min_ratio": 0.15,
+        "@text_line_strikeout_max_ratio<desc>": "Upper edge of the vertical band (as a ratio of line font size above the text baseline) where a horizontal stroke still counts as strikeout.",
+        "@text_line_strikeout_max_ratio<use>": "Raise if high strikeouts on large caps are missed; lower if rules above the text body are taken as strikeout.",
+        "text_line_strikeout_max_ratio": 0.75,
+        "@text_line_strikeout_char_distance_ratio<desc>": "Distance of the strikeout line start/end point and character bounding box. The value is multiplied by line font size.",
+        "@text_line_strikeout_char_distance_ratio<use>": "Horizontal tolerance for aligning strikeout endpoints to character edges, as a ratio of line font size; tighten if strikeout segments attach to wrong words.",
+        "text_line_strikeout_char_distance_ratio": 0.1,
         "@text_line_superscript_detect<desc>": "If 1, the engine attempts to detect and merge superscript words into the same line when they are close enough to the baseline and horizontally near their main word. If 0, no special handling for superscripts is applied; all words are treated as part of the same line based on regular spacing rules.",
         "@text_line_superscript_detect<use>": "Enable to capture superscripts (e.g. footnote markers, mathematical exponents) as part of the main text line when they are positioned appropriately. Keep disabled if superscripts should be treated as separate lines or if the document has many false positives in that position.",
         "text_line_superscript_detect": 1,
@@ -427,6 +444,9 @@
         "@graphic_table_detect_col<desc>": "If 0, x-coordinates from path lines and rectangle edges are not used to build column guides for path-based (graphic) tables; if 1, vertical rules contribute column structure. Together with text_table_detect_col: when graphic_table_detect_col is on and text_table_detect_col is off, adjacent cells with no graphic border (line or rectangle edge) between them are spanned into a colspan.",
         "@graphic_table_detect_col<use>": "Turn off for row-only layouts or horizontal rule stacks; keep on when vertical strokes define columns. For pure graphic tables set text_table_detect_col to 0 so colspan follows borders only (always span unless a line/rect edge separates the cells).",
         "graphic_table_detect_col": 1,
+        "@table_cell_background_coverage<desc>": "Fraction (0..1) of a cell's area that a solid path fill must cover (in a cell that also has text) before the fill is treated as cell background chrome and artifacted instead of tagged as a Figure.",
+        "@table_cell_background_coverage<use>": "Lower it when small header/background fills in table cells are still tagged as Figure. Raise it towards 1 when small solid icons or pictograms inside text cells are wrongly absorbed as backgrounds.",
+        "table_cell_background_coverage": 0.85,
         "@graphic_table_alignment_distance<desc>": "Maximum alignment slack in points when path-derived table elements are scored as belonging to the same row or column grid.",
         "@graphic_table_alignment_distance<use>": "Raise for hand-drawn or slightly misaligned rules; lower for CAD-tight grids.",
         "graphic_table_alignment_distance": 0.8,
@@ -788,6 +808,16 @@
               "right": "0",
               "top": "0"
             },
+            "@start_bboxes<desc>": "Same as start_bbox, but allows multiple start bboxes (array of bboxes) to create multiple start anchors on the same page.",
+            "@start_bboxes<type>": "array",
+            "@start_bboxes": [
+              {
+                "left": "0",
+                "bottom": "0",
+                "right": "0",
+                "top": "0"
+              }
+            ],
             "@end_bbox<link>": "schema:values:bbox",
             "@end_bbox": {
               "left": "0",
@@ -795,6 +825,16 @@
               "right": "0",
               "top": "0"
             },
+            "@end_bboxes<desc>": "Same as end_bbox, but allows multiple end bboxes (array of bboxes).",
+            "@end_bboxes<type>": "array",
+            "@end_bboxes": [
+              {
+                "left": "0",
+                "bottom": "0",
+                "right": "0",
+                "top": "0"
+              }
+            ],
             "@tag<link>": "schema:values:tag_type",
             "@tag": "",
             "@heading<link>": "schema:values:heading",
@@ -855,7 +895,7 @@
     ],
     "@object_update<type>": "function",
     "@object_update<desc>": "Runs while each low-level PDF content object (pds_text, pds_path, pds_image, pds_form, …) is classified before it becomes pde_* layout elements.",
-    "@object_update<use>": "Match pds_* types to set flags or names early, or override substructure_form_xobject per Form XObject before its content is expanded into the layout tree.",
+    "@object_update<use>": "Match pds_* types to set flags or names early, or override form_xobject_atomic per Form XObject before its content is expanded into the layout tree.",
     "@object_update<insert>": [
       {
         "query": {
@@ -894,10 +934,10 @@
         "@name": "object1",
         "@label<link>": "schema:values:label",
         "@label": "",
-        "substructure_form_xobject": "true",
-        "substructure_form_xobject<desc>": "If false for Form XObject, the Form XObject is treated as a single object; otherwise, its content is tagged individually.",
-        "substructure_form_xobject<type>": "bool",
-        "substructure_form_xobject<value>": [
+        "form_xobject_atomic": "false",
+        "form_xobject_atomic<desc>": "If true for Form XObject, keep it as a single object; if false, tag its content individually.",
+        "form_xobject_atomic<type>": "bool",
+        "form_xobject_atomic<value>": [
           "true",
           "false"
         ]
@@ -1297,8 +1337,8 @@
       }
     ],
     "@text_line_update<type>": "function",
-    "@text_line_update<desc>": "Runs per pde_text_line after line assembly: same keys as other *_update steps (flag, heading, label, word_space, split, splitter, …).",
-    "@text_line_update<use>": "Fix line-level tags, force split back to words, tune word_space for justified rows, or clear continuous chains via splitter before paragraph/text grouping.",
+    "@text_line_update<desc>": "Runs per pde_text_line after line assembly: same keys as other *_update steps (flag, heading, label, lang, actual_text, expansion, word_space, split, splitter, …).",
+    "@text_line_update<use>": "Fix line-level tags, set lang/actual_text/expansion, force split back to words, tune word_space for justified rows, or clear continuous chains via splitter before paragraph/text grouping.",
     "@text_line_update<insert>": [
       {
         "query": {
@@ -1328,6 +1368,12 @@
         },
         "@flag<link>": "schema:values:flag",
         "@flag": "",
+        "@actual_text<link>": "schema:values:actual_text",
+        "@actual_text": "",
+        "@expansion<link>": "schema:values:expansion",
+        "@expansion": "",
+        "@lang<link>": "schema:values:lang",
+        "@lang": "",
         "@numbering<link>": "schema:values:numbering",
         "@numbering": "",
         "@label<link>": "schema:values:label",
@@ -2505,25 +2551,27 @@
     "comparison_operators": {
       "$eq": "",
       "$eq<type>": "comparison_operator",
-      "$eq<desc>": "Field equals the given literal (string, number, or bool).",
-      "$eq<use>": "Exact match on name, tag_type, flag string, or numeric geometry.",
+      "$eq<desc>": "Field equals the given literal (string, number, bool, or rgb/bbox via another param field).",
+      "$eq<use>": "Exact match on name, tag_type, flag string, numeric geometry, or fill_color/stroke_color vs $N_fill_color.",
       "$eq<num_values>": 1,
       "$eq<types>": [
         "int",
         "float",
         "string",
-        "bool"
+        "bool",
+        "rgb"
       ],
       "$ne": "",
       "$ne<type>": "comparison_operator",
       "$ne<desc>": "Field differs from the given literal.",
-      "$ne<use>": "Exclude a specific tag type or marker level from a broad rule.",
+      "$ne<use>": "Exclude a specific tag type, marker level, or mismatched fill/stroke color from a broad rule.",
       "$ne<num_values>": 1,
       "$ne<types>": [
         "int",
         "float",
         "string",
-        "bool"
+        "bool",
+        "rgb"
       ],
       "$lt": "",
       "$lt<type>": "comparison_operator",
@@ -2773,18 +2821,13 @@
         "tag_type": "",
         "tag_type<link>": "schema:values:tag_type",
         "role_mapped_tag_type": "",
-        "role_mapped_tag_type<link>": "schema:values:tag_type",
+        "role_mapped_tag_type<link>": "schema:values:role_mapped_tag_type",
         "parent_tag_type": "",
         "parent_tag_type<link>": "schema:values:parent_tag_type",
         "children_tag_type": "",
         "children_tag_type<link>": "schema:values:children_tag_type",
         "is_standard_tag": "",
-        "is_standard_tag<desc>": "A value identifying whether the tag is a standard tag for detected PDF.",
-        "is_standard_tag<type>": "bool",
-        "is_standard_tag<value>": [
-          "true",
-          "false"
-        ],
+        "is_standard_tag<link>": "schema:values:is_standard_tag",
         "id": "",
         "id<link>": "schema:values:id",
         "title": "",
@@ -2801,6 +2844,10 @@
         "text<link>": "schema:values:text",
         "children_num": "",
         "children_num<link>": "schema:values:children_num",
+        "rd_index": "",
+        "rd_index<link>": "schema:values:rd_index",
+        "parent_children_num": "",
+        "parent_children_num<link>": "schema:values:parent_children_num",
         "object_num": 0,
         "object_num<link>": "schema:values:object_num",
         "has_fill": "",
@@ -2842,8 +2889,7 @@
         "cell_scope": "column",
         "cell_scope<link>": "schema:values:cell_scope",
         "page_num": "1",
-        "page_num<desc>": "1-based index of the structure element page",
-        "page_num<type>": "int"
+        "page_num<link>": "schema:values:page_num"
       }
     },
     "pdf_annot_params<desc>": "Annotation fields available when pdf_annot is a query parameter (annot_update, linking).",
@@ -3058,6 +3104,8 @@
         "font_size<link>": "schema:values:font_size",
         "font_name": "",
         "font_name<link>": "schema:values:font_name",
+        "font_color": "",
+        "font_color<link>": "schema:values:font_color",
         "text": "",
         "text<link>": "schema:values:text",
         "cell_column": "",
@@ -3286,6 +3334,14 @@
         180,
         270
       ],
+      "$page_orientation": "",
+      "$page_orientation<desc>": "Displayed page orientation after /Rotate. Landscape when the rotated crop box is wider than tall, otherwise portrait.",
+      "$page_orientation<use>": "Select landscape or portrait pages in a template query.",
+      "$page_orientation<type>": "string",
+      "$page_orientation<value>": [
+        "landscape",
+        "portrait"
+      ],
       "$page_rtl": false,
       "$page_rtl<desc>": "True when the page is treated as right-to-left for layout. Set during page-content parsing when the knowledge base enables RTL handling and a text object contains a character classified as right-to-left; if RTL is disabled in the knowledge base, this flag is usually not set that way and stays false.",
       "$page_rtl<use>": "Branch template rules on page RTL state; pair with KB/settings RTL if you rely on parse-time detection rather than document-wide defaults alone.",
@@ -3451,6 +3507,11 @@
         "WP",
         "WT"
       ],
+      "role_mapped_tag_type": "",
+      "role_mapped_tag_type<desc>": "Same vocabulary as tag_type: the structure type after RoleMap resolution (standard role name or regex).",
+      "role_mapped_tag_type<use>": "Match elements that map to a standard role even if their raw type differs.",
+      "role_mapped_tag_type<type>": "string",
+      "role_mapped_tag_type<link>": "schema:values:tag_type",
       "parent_tag_type": "",
       "parent_tag_type<desc>": "Same vocabulary as tag_type: role name or regex for the parent structure node in tag_update queries.",
       "parent_tag_type<use>": "Match only when the immediate ancestor is e.g. Link, Table, or Sect.",
@@ -3459,6 +3520,18 @@
       "children_tag_type<desc>": "Pipe-separated direct child types. Struct element children use tag_type role names (P, Span, Link, …). OBJR annotation children use the annotation subtype with -OBJR suffix (Link-OBJR, Widget-OBJR, Highlight-OBJR, …). Use $eq on the full string or $regex to match one segment.",
       "children_tag_type<use>": "Require that a container wraps specific child roles or annotation OBJR entries, e.g. Span|Link-OBJR on a Link tag.",
       "children_tag_type<link>": "schema:values:tag_type",
+      "is_standard_tag": "",
+      "is_standard_tag<desc>": "True when the tag is a standard structure type for the detected PDF (after RoleMap).",
+      "is_standard_tag<use>": "Skip non-standard or custom role-mapped tags in audit rules.",
+      "is_standard_tag<type>": "bool",
+      "is_standard_tag<value>": [
+        "true",
+        "false"
+      ],
+      "page_num": "1",
+      "page_num<desc>": "1-based index of the page that owns this structure element.",
+      "page_num<use>": "Limit tag_update / neighbour rules to tags on a given page (distinct from the general $page_num page variable).",
+      "page_num<type>": "int",
       "annot_type": "",
       "annot_type<desc>": "PDF annotation subtype name (Link, Widget, Highlight, …) or regex; use .* to match all.",
       "annot_type<use>": "Narrow annot_update or tagging rules to links vs form fields vs markup.",
@@ -3572,6 +3645,14 @@
       "children_num<desc>": "Direct child count: layout children for pde_*, or tag-tree children including OBJR for structure nodes.",
       "children_num<use>": "Detect empty wrappers vs populated containers; trim leaf tags with zero children in tag_update.",
       "children_num<type>": "int",
+      "rd_index": "",
+      "rd_index<desc>": "Position (1-based) of the structure tag among all children of its parent (tags, marked content, annotations); the same numbering as Index of Move Tags.",
+      "rd_index<use>": "Address a tag by position, e.g. the first row of a table (1) or, compared with parent_children_num, the last one.",
+      "rd_index<type>": "int",
+      "parent_children_num": "",
+      "parent_children_num<desc>": "Number of children of the structure tag's parent (tags, marked content, annotations), counted like children_num.",
+      "parent_children_num<use>": "Match the last child of the parent: compare $0_rd_index with $0_parent_children_num.",
+      "parent_children_num<type>": "int",
       "object_num": "",
       "object_num<desc>": "Number of low-level PDF objects (paths, text runs, images): merged into a layout element, or associated with a structure tag via MCID.",
       "object_num<use>": "Heuristics for widgets (e.g. checkbox: one path empty, multiple paths when checked), icon complexity, or tags wrapping multiple content objects.",
@@ -3600,6 +3681,14 @@
       "fill_color<use>": "Color-based detection (e.g. shaded table headers). Prefer checking has_fill first unless the content model guarantees a fill.",
       "fill_color<type>": "rgb",
       "fill_color": {
+        "red": 0,
+        "green": 0,
+        "blue": 0
+      },
+      "font_color<desc>": "Dominant text fill RGB for the element. On text runs this is the text fill; on containers such as table cells it is the most frequent font_color among children.",
+      "font_color<use>": "Match or filter cells by text color without using fill_color (cell background).",
+      "font_color<type>": "rgb",
+      "font_color": {
         "red": 0,
         "green": 0,
         "blue": 0
@@ -3689,6 +3778,7 @@
         "font_name",
         "text",
         "fill_color",
+        "font_color",
         "stroke_color",
         "angle",
         "alt",

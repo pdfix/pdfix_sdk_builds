@@ -7,7 +7,7 @@ Custom PDF actions automate the editing of PDFs and resolve various accessibilit
 ```
 {
     "title": "PDFix Batch Action Example",
-    "desc": "Custom action sequence to re-tag the PDF document and set the PDF/UA-1 identifier",
+    "desc": "Custom action sequence to re-tag the PDF document and set the PDF/UA identifier",
     "actions": [
         {
             "name": "clear_structure",
@@ -44,7 +44,7 @@ Custom PDF actions automate the editing of PDFs and resolve various accessibilit
             "params": [
                 {
                     "name": "part_number",
-                    "value": 1
+                    "value": "auto"
                 }
             ]
         }
@@ -60,13 +60,13 @@ Custom PDF actions automate the editing of PDFs and resolve various accessibilit
 
 <div id="md-toc-accessibility">
 
-__Accessibility__: [Fix Role Mapping](#fix-role-mapping), [AutoTag](#autotag), [Clear Document Structure](#clear-document-structure), [Fix ID Tree](#fix-id-tree), [Fix Parent Tree](#fix-parent-tree), [Fix Invalid Elements](#fix-invalid-elements), [Fix Spaces](#fix-spaces), [Fix Headings](#fix-headings)
+__Accessibility__: [PDFix Validation](#pdfix-validation), [Fix Role Mapping](#fix-role-mapping), [Set Variable](#set-variable), [AutoTag](#autotag), [Clear Document Structure](#clear-document-structure), [Fix ID Tree](#fix-id-tree), [Fix Parent Tree](#fix-parent-tree), [Fix Structure](#fix-structure), [Fix Headings](#fix-headings)
 
 </div>
 
 <div id="md-toc-annotations">
 
-__Annotations__: [Fix Media Clip](#fix-media-clip), [Set Tab Order](#set-tab-order), [Fix Fonts for Form Filling](#fix-fonts-for-form-filling), [Tag Annotations](#tag-annotations), [Set Annotation Contents](#set-annotation-contents), [Set Annotation Flag](#set-annotation-flag), [Remove Annotation Properties](#remove-annotation-properties), [Flatten Annotations](#flatten-annotations), [Create Web Links](#create-web-links), [Delete Annotations](#delete-annotations)
+__Annotations__: [Fix File Attachment AFRelationship](#fix-file-attachment-afrelationship), [Fix Annotation PUA Strings](#fix-annotation-pua-strings), [Fix Text Field RV](#fix-text-field-rv), [Fix GoTo Structure Destination](#fix-goto-structure-destination), [Fix Media Clip](#fix-media-clip), [Set Tab Order](#set-tab-order), [Fix Fonts for Form Filling](#fix-fonts-for-form-filling), [Tag Annotations](#tag-annotations), [Set Annotation Contents](#set-annotation-contents), [Set Annotation Flag](#set-annotation-flag), [Remove Annotation Properties](#remove-annotation-properties), [Flatten Annotations](#flatten-annotations), [Create Web Links](#create-web-links), [Delete Annotations](#delete-annotations)
 
 </div>
 
@@ -78,13 +78,13 @@ __Bookmarks__: [Delete Bookmarks](#delete-bookmarks), [Create Bookmarks](#create
 
 <div id="md-toc-content">
 
-__Content__: [Set Content Language](#set-content-language), [Delete Content](#delete-content), [Artifact Content](#artifact-content), [Flatten Form XObjects](#flatten-form-xobjects), [Clone Form XObjects](#clone-form-xobjects), [Fix Content Marks](#fix-content-marks), [Set Content Color](#set-content-color), [Split Content](#split-content)
+__Content__: [Set Content Language](#set-content-language), [Remove Content Properties](#remove-content-properties), [Delete Content](#delete-content), [Artifact Content](#artifact-content), [Flatten Form XObjects](#flatten-form-xobjects), [Fix Content Marks](#fix-content-marks), [Set Content Color](#set-content-color), [Split Content](#split-content)
 
 </div>
 
 <div id="md-toc-conversion">
 
-__Conversion__: [PDF to HTML](#pdf-to-html), [PDF to JSON](#pdf-to-json)
+__Conversion__: [PDF to HTML](#pdf-to-html), [PDF to JSON](#pdf-to-json), [PDF to EPUB](#pdf-to-epub), [PDF to Markdown](#pdf-to-markdown)
 
 </div>
 
@@ -94,15 +94,21 @@ __Fonts__: [Fix Fonts](#fix-fonts), [Set Charcode Unicode Mapping](#set-charcode
 
 </div>
 
+<div id="md-toc-list">
+
+__List__: [Fix List Tag](#fix-list-tag), [Set List Numbering](#set-list-numbering)
+
+</div>
+
 <div id="md-toc-metadata">
 
-__Metadata__: [Set Document Properties](#set-document-properties), [Set PDF Version](#set-pdf-version), [Set PDF/UA Standard](#set-pdf/ua-standard), [Set Suspect Value](#set-suspect-value), [Fix Optional Content](#fix-optional-content), [Fix XMP Metadata](#fix-xmp-metadata), [Fix Display Document Title](#fix-display-document-title), [Set Document Language](#set-document-language), [Set Title](#set-title)
+__Metadata__: [Set Document Properties](#set-document-properties), [Set Custom Metadata](#set-custom-metadata), [Set PDF Version](#set-pdf-version), [Set PDF/UA Standard](#set-pdf/ua-standard), [Set MarkInfo and Suspects](#set-markinfo-and-suspects), [Fix Optional Content](#fix-optional-content), [Fix XMP Metadata](#fix-xmp-metadata), [Fix Associated File Descriptions](#fix-associated-file-descriptions), [Fix Display Document Title](#fix-display-document-title), [Set Document Language](#set-document-language), [Set Title](#set-title)
 
 </div>
 
 <div id="md-toc-pages">
 
-__Pages__: [Rotate Page](#rotate-page), [Normalize Page Orientation](#normalize-page-orientation), [Split Pages](#split-pages)
+__Pages__: [Rotate Page](#rotate-page), [Normalize Page Orientation](#normalize-page-orientation), [Split Pages](#split-pages), [Insert Pages](#insert-pages)
 
 </div>
 
@@ -114,7 +120,7 @@ __Table__: [Fix Table Tag](#fix-table-tag), [Set Table Cells Attributes](#set-ta
 
 <div id="md-toc-tags">
 
-__Tags__: [Apply Standard Tags](#apply-standard-tags), [Set Role Mapping](#set-role-mapping), [Delete Tags](#delete-tags), [Move Tags](#move-tags), [Merge Tags](#merge-tags), [Rename Tags](#rename-tags), [Clone Tag XObjects](#clone-tag-xobjects), [Set Tag Language](#set-tag-language), [Set Tag ID](#set-tag-id), [Set Tag BBox](#set-tag-bbox), [Set Alternate Description](#set-alternate-description), [Set Actual Text](#set-actual-text), [Fix Placement](#fix-placement), [Fix Document Tag](#fix-document-tag), [Fix List Tag](#fix-list-tag), [Fix Link Tag](#fix-link-tag), [Remove Tag Properties](#remove-tag-properties), [Set Tag Attributes](#set-tag-attributes), [Set List Numbering](#set-list-numbering)
+__Tags__: [Fix Caption Position](#fix-caption-position), [Fix Tag PUA Strings](#fix-tag-pua-strings), [Fix FENote](#fix-fenote), [Fix TOCI Ref](#fix-toci-ref), [Fix Formula MathML AF](#fix-formula-mathml-af), [Apply Standard Tags](#apply-standard-tags), [Set Role Mapping](#set-role-mapping), [Delete Tags](#delete-tags), [Move Tags](#move-tags), [Merge Tags](#merge-tags), [Rename Tags](#rename-tags), [Tag Text](#tag-text), [Wrap Tags](#wrap-tags), [Set Tag Language](#set-tag-language), [Set Expansion Text](#set-expansion-text), [Set Tag Title](#set-tag-title), [Set Tag ID](#set-tag-id), [Set Tag BBox](#set-tag-bbox), [Set Alternate Description](#set-alternate-description), [Set Actual Text](#set-actual-text), [Fix Placement](#fix-placement), [Fix Document Tag](#fix-document-tag), [Fix Link Tag](#fix-link-tag), [Remove Tag Properties](#remove-tag-properties), [Set Tag Attributes](#set-tag-attributes), [Fix Spaces](#fix-spaces)
 
 </div>
 
@@ -124,11 +130,35 @@ __Tags__: [Apply Standard Tags](#apply-standard-tags), [Set Role Mapping](#set-r
 
 ## Accessibility
 
+### PDFix Validation
+
+`pdfix_validation`
+
+Check that the content, the tag tree and the ParentTree are linked correctly and save an XML report
+
+#### params:
+
+- `input_pdf` (file_path) __Input PDF__ - Specify the input PDF file path
+
+- `output_xml` (file_path) __Output XML__ - Specify the output XML file path of the report
+
+- `rules` (string) __Rules__ - Regular expression selecting the rules by their id
+
+- `max_failures` (int) __Failed checks limit__ - Number of failed checks after which further ones are not counted, -1 for no limit
+
+- `max_failures_displayed` (int) __Rule failed checks limit__ - Number of failed checks listed per rule, -1 for no limit
+
+#### example:
+```
+{
+    "name": "pdfix_validation"
+}
+```
 ### Fix Role Mapping
 
 `remove_standard_tags_mapping`
 
-Resolve issues in the document's Role Map to ensure correct structure type mappings
+Resolve issues in the document Role Map and (PDF 2.0+) Namespaces RoleMapNS: remove standard-type remaps, break circular chains, clear unused entries, and fix same-namespace RoleMapNS pairs.
 
 #### params:
 
@@ -158,6 +188,51 @@ Resolve issues in the document's Role Map to ensure correct structure type mappi
     ]
 }
 ```
+### Set Variable
+
+`set_var`
+
+Store a document fact as a session variable for later steps in the same custom action. The variable name matches the selected source (for example is_tagged). Values last only for one Run and are referenced from a step when expression.
+
+#### params:
+
+- `name` (string) __Variable__ - Document fact to capture. The session key equals this name (for example is_tagged → ($is_tagged==false), author → ($author=~indesig)).
+
+  - __is_tagged__  - True when MarkInfo Marked is set and the structure tree has at least one child (same test AutoTag uses with Overwrite off).
+  - __num_pages__  - Number of pages in the document.
+  - __has_text__  - True when any page has text in any rendering mode. Invisible text (rendering mode 3) counts, so a scan with an OCR layer is true.
+  - __has_annots__  - True when any page has at least one annotation.
+  - __has_form_widgets__  - True when the document has at least one AcroForm field.
+  - __has_author__  - True when the Author document property is non-empty.
+  - __author__  - Author document property text.
+  - __has_title__  - True when the Title document property is non-empty.
+  - __title__  - Title document property text.
+  - __has_subject__  - True when the Subject document property is non-empty.
+  - __subject__  - Subject document property text.
+  - __has_keywords__  - True when the Keywords document property is non-empty.
+  - __keywords__  - Keywords document property text.
+  - __has_producer__  - True when the Producer document property is non-empty.
+  - __producer__  - Producer document property text.
+  - __has_creator__  - True when the Creator document property is non-empty.
+  - __creator__  - Creator document property text.
+  - __has_lang__  - True when the document catalog Lang entry is non-empty.
+  - __lang__  - Document catalog Lang value (BCP 47).
+  - __has_pdf_ua__  - True when XMP pdfuaid:part is present.
+  - __pdf_ua__  - XMP pdfuaid:part value (for example 1 or 2). Empty when absent.
+
+
+#### example:
+```
+{
+    "name": "set_var",
+    "params": [
+        {
+            "name": "name",
+            "value": "is_tagged"
+        }
+    ]
+}
+```
 ### AutoTag
 
 `add_tags`
@@ -166,9 +241,9 @@ Automatically add accessibility tags to an untagged document
 
 #### params:
 
-- `template` (template) __Template__ - Layout template that controls how content is recognized and tagged. Load from a file or edit the template JSON inline. Leave empty to use the default template.
+- `template` (template) __Template__ - Layout template that controls how content is recognized and tagged. Load from a file or edit the template JSON inline. Leave empty to use the default template. Not used when Preflight is enabled.
 
-- `preflight` (bool) __Preflight__ - Analyze pages and apply the results to the default template before tagging. Ignored if a template is set
+- `preflight` (bool) __Preflight__ - Analyze pages and apply the results to the default template before tagging. The Template is not used when enabled
 
 - `standard_attrs` (bool) __Add Layout Attributes__ - Add all detected layout attributes
 
@@ -208,15 +283,15 @@ Automatically add accessibility tags to an untagged document
 
 `clear_structure`
 
-Clear the document structure
+Clear tagging and navigation data from the document. Choose which parts to remove: page tags, the structure tree, and/or bookmarks.
 
 #### params:
 
-- `clear_tags` (bool) __Clear Content Marks__ - Clear content marks
+- `clear_tags` (bool) __Clear Content Marks__ - Removes MCIDs and marked-content tags from all pages.
 
-- `clear_struct_tree` (bool) __Clear Structure Tree__ - Clear the structure tree
+- `clear_struct_tree` (bool) __Clear Structure Tree__ - Removes the structure tree (role map and parent tree).
 
-- `clear_bookmarks` (bool) __Clear Bookmarks__ - Clear bookmarks
+- `clear_bookmarks` (bool) __Clear Bookmarks__ - Removes all bookmarks from the document.
 
 #### example:
 ```
@@ -254,7 +329,7 @@ Repair the document ID tree to restore valid references for structure elements a
 
 `fix_parent_tree`
 
-Fix the parent tree
+Rebuild the structure ParentTree so MCID-to-parent mappings are consistent with the current structure tree, and point the parent link (/P) of every tag to the tag that contains it.
 
 #### example:
 ```
@@ -262,47 +337,47 @@ Fix the parent tree
     "name": "fix_parent_tree"
 }
 ```
-### Fix Invalid Elements
+### Fix Structure
 
-`fix_invalid_elements`
+`fix_tag_tree`
 
-Repair invalid structure elements in the document tag tree
-
-#### example:
-```
-{
-    "name": "fix_invalid_elements"
-}
-```
-### Fix Spaces
-
-`fix_structure_spaces`
-
-Add missing or resolve duplicate white spaces within a structure element
+Clean up the tag tree and the marks on page content: remove broken, duplicate and nested links, marks that no tag uses, and empty tags left behind; fix content that is tagged and marked as an artifact at the same time; rename content marks to match their tags; record a missing page; and rebuild parent and ID links.
 
 #### params:
 
-- `add_missing_spaces` (bool) __Add Missing Spaces__ - Identify words in the structure and add missing spaces
+- `remove_broken_references` (bool) __Remove broken references__ - Remove MCID, MCR and object reference entries in tags that point to nothing on their page or repeat an earlier entry, and strip content MCIDs that have no matching structure tag.
 
-- `remove_unnecessary_spaces` (bool) __Remove Unnecessary Spaces__ - Remove duplicate spaces after each word
+- `tag_names` (tag) __Delete empty tags after cleanup__ - Which empty tags to delete after broken MCID/MCR cleanup. Matching tags may be removed when they have no remaining children. The Document root is never deleted.
 
-- `artifact_unnecessary_spaces` (bool) __Artifact Unnecessary Spaces__ - Mark duplicate spaces as artifacts
+- `repair_invalid_tags` (bool) __Repair invalid tags__ - Fix wrongly tagged content: content marked as both Artifact and tagged, an MCID used more than once, tagged content nested through a Form XObject, and a tagged Form XObject painted more than once (each placement gets its own copy). PDF 2.0 content of an Artifact tag is kept.
+
+- `sync_tag_names` (bool) __Sync content tag names__ - Rename the marked-content tag that carries the MCID to the linked structure tag's mapped type (for example content mark H1 when the structure tag is P). The structure tag type stays unchanged.
+
+- `fix_duplicate_ids` (bool) __Fix duplicate tag IDs__ - Give a new unique ID to tags repeating the ID of an earlier tag, keep table header connections within their table, and rebuild the IDTree.
 
 #### example:
 ```
 {
-    "name": "fix_structure_spaces",
+    "name": "fix_tag_tree",
     "params": [
         {
-            "name": "add_missing_spaces",
+            "name": "remove_broken_references",
             "value": true
         },
         {
-            "name": "remove_unnecessary_spaces",
-            "value": false
+            "name": "tag_names",
+            "value": "^(?!H$|H\\d$|TH$|TD$).*"
         },
         {
-            "name": "artifact_unnecessary_spaces",
+            "name": "repair_invalid_tags",
+            "value": true
+        },
+        {
+            "name": "sync_tag_names",
+            "value": true
+        },
+        {
+            "name": "fix_duplicate_ids",
             "value": true
         }
     ]
@@ -320,9 +395,9 @@ Repair logical heading structure for accessibility (PDF/UA): optional H1–H6 fr
 
 - `renumber_headings` (int) __Fix heading structure__ - How to correct invalid heading levels after assignment (PDF/UA: headings follow a logical sequence; levels must not skip).
 
-  - __0__  - Paragraph (P) for invalid heading structure
-  - __1__  - Align to next sequential heading level
-  - __2__  - Insert empty headings for skipped levels
+  - __0__  - Replace invalid heading structure with paragraph (P) tags.
+  - __1__  - Renumber headings so levels increase without skips.
+  - __2__  - Insert empty heading tags to fill skipped levels in the hierarchy.
 
 
 #### example:
@@ -347,6 +422,124 @@ Repair logical heading structure for accessibility (PDF/UA): optional H1–H6 fr
 
 ## Annotations
 
+### Fix File Attachment AFRelationship
+
+`fix_file_attachment_af`
+
+Ensure each FileAttachment annotation file specification dictionary has an AFRelationship entry (PDF/UA-2 8.9.2.4.10). Missing entries are set to Unspecified.
+
+#### params:
+
+- `annot_types` (annot) __Annotations__ - Which annotation types to update (annotation-type pattern or a template).
+
+- `value` (string) __AFRelationship__ - Name written when AFRelationship is missing on the file specification dictionary.
+
+#### example:
+```
+{
+    "name": "fix_file_attachment_af",
+    "params": [
+        {
+            "name": "annot_types",
+            "value": "^FileAttachment$"
+        },
+        {
+            "name": "value",
+            "value": "Unspecified"
+        }
+    ]
+}
+```
+### Fix Annotation PUA Strings
+
+`fix_annot_pua_strings`
+
+Remove or replace Unicode Private Use Area (PUA) code points in annotation Contents strings (PDF/UA-2 8.6).
+
+#### params:
+
+- `annot_types` (annot) __Annotations__ - Which annotation Contents strings are scrubbed (annotation-type pattern or a template).
+
+- `custom_text` (string) __Replacement__ - Text that replaces each PUA code point. Leave empty to strip PUA characters.
+
+#### example:
+```
+{
+    "name": "fix_annot_pua_strings",
+    "params": [
+        {
+            "name": "annot_types",
+            "value": ".*"
+        },
+        {
+            "name": "custom_text",
+            "value": ""
+        }
+    ]
+}
+```
+### Fix Text Field RV
+
+`fix_text_field_rv`
+
+For text fields that have an RV (rich value) entry, ensure V is present and textually equivalent to RV (PDF/UA-2 8.10.3.3).
+
+#### params:
+
+- `annot_types` (annot) __Annotations__ - Which widget annotations to update (annotation-type pattern or a template).
+
+- `overwrite` (bool) __Overwrite__ - When enabled, replace an existing V that is not textually equivalent to RV. When disabled, only fill a missing V.
+
+#### example:
+```
+{
+    "name": "fix_text_field_rv",
+    "params": [
+        {
+            "name": "annot_types",
+            "value": "^Widget$"
+        },
+        {
+            "name": "overwrite",
+            "value": true
+        }
+    ]
+}
+```
+### Fix GoTo Structure Destination
+
+`fix_goto_structure_dest`
+
+For Link annotation GoTo actions without a structure destination, set /SD to the structure element nearest the view destination. Requires PDF 2.0+.
+
+#### params:
+
+- `annot_types` (annot) __Annotations__ - Which annotation types to update (annotation-type pattern or a template).
+
+- `overwrite` (bool) __Overwrite__ - Replace an existing structure destination (/SD) if present
+
+- `remove_sd` (bool) __Remove Structure Destination__ - Clear /SD from matched Link GoTo actions without changing the view destination (/D)
+
+#### example:
+```
+{
+    "name": "fix_goto_structure_dest",
+    "params": [
+        {
+            "name": "annot_types",
+            "value": "^Link$"
+        },
+        {
+            "name": "overwrite",
+            "value": false
+        },
+        {
+            "name": "remove_sd",
+            "value": false
+        }
+    ]
+}
+```
 ### Fix Media Clip
 
 `fix_media_clip_keys`
@@ -355,13 +548,13 @@ Define a MIME type for the media clip annotation file
 
 #### params:
 
-- `ct_key` (string) __Media Clip__ - CT key
+- `ct_key` (string) __Media Clip__ - MIME type written to the media clip CT entry (for example text/plain or video/mp4).
 
-  - __text/plain__  - text/plain
-  - __text/html__  - text/html
-  - __image/jpeg__  - image/jpeg
-  - __audio/mp3__  - audio/mp3
-  - __video/mp4__  - video/mp4
+  - __text/plain__  - Set the media clip content type to plain text.
+  - __text/html__  - Set the media clip content type to HTML.
+  - __image/jpeg__  - Set the media clip content type to JPEG image.
+  - __audio/mp3__  - Set the media clip content type to MP3 audio.
+  - __video/mp4__  - Set the media clip content type to MP4 video.
 
 
 #### example:
@@ -384,7 +577,7 @@ Set the tab order key for every page. Every page containing an annotation must h
 
 #### params:
 
-- `tabs_key` (string) __Tabs Key__ - Specify the tab order key
+- `tabs_key` (string) __Tabs Key__ - Tab order mode for the page: R (row), C (column), or S (structure).
 
 - `overwrite` (bool) __Overwrite__ - Replace the current tab order key if it already exists
 
@@ -424,7 +617,7 @@ Tag untagged annotations by placing them in the closest matching tag
 
 #### params:
 
-- `annot_types` (annot) __Annotations__ - Specify annotation types using a ECMAScript regular expression or define them by template annot_update
+- `annot_types` (annot) __Annotations__ - Which annotation types to tag (annotation-type pattern or a template).
 
 #### example:
 ```
@@ -446,22 +639,19 @@ Set an alternative description for an annotation using the Contents key or TU ke
 
 #### params:
 
-- `annot_types` (annot) __Select Annotations__ - Specify annotation types using a ECMAScript regular expression or define them by template annot_update
+- `annot_types` (annot) __Annotations__ - Which annotation types to update (annotation-type pattern or a template).
 
 - `alt_type` (int) __Contents__ - Define the source for detecting alternative text
 
-  - __0__  - Custom text
-  - __1__  - Text from annotation bounding box
-  - __2__  - Action destination
-  - __3__  - Auto generated text
-  - __4__  - Use text from the first matching tag above
-  - __5__  - Use text from the first matching tag below
-  - __6__  - Use the text parent tag content
+  - __0__  - Set annotation Contents from the custom text parameter.
+  - __1__  - Set Contents from text that overlaps the annotation’s bounding box.
+  - __2__  - Set Contents from the annotation action destination (for example a URI).
+  - __3__  - Generate Contents automatically from annotation properties.
+  - __4__  - Set Contents from the text of the structure tag that references the annotation (for example a Link tag).
+  - __5__  - Set Contents from the Alt (alternate text) of the structure tag that references the annotation. When that tag has no Alt, use the Alt of its parent tag.
 
 
 - `custom_text` (string) __Custom Text__ - Enter custom text for the Contents key
-
-- `description_tag` (string) __Use Text from Tag__ - Tag types, pipe-separated (e.g. P|H1|Lbl). Leave empty to use the first tag with text regardless of type. Otherwise use text from the first matching tag for the annotation contents.
 
 - `bbox_padding_x` (float) __Left BBox Padding__ - Adjust horizontal padding (X axis) for the left edge of the BBox
 
@@ -489,10 +679,6 @@ Set an alternative description for an annotation using the Contents key or TU ke
         {
             "name": "custom_text",
             "value": "Decorative"
-        },
-        {
-            "name": "description_tag",
-            "value": ""
         },
         {
             "name": "bbox_padding_x",
@@ -525,7 +711,7 @@ Set, clear, or replace PDF annotation flags (F key) on selected annotations
 
 #### params:
 
-- `annot_types` (annot) __Annotations__ - Specify annotation types using a ECMAScript regular expression or define them by template annot_update
+- `annot_types` (annot) __Annotations__ - Which annotation types to update (annotation-type pattern or a template).
 
 - `flag_mode` (int) __Flag Mode__ - Choose how the selected flags are applied to each annotation
 
@@ -578,21 +764,21 @@ Set, clear, or replace PDF annotation flags (F key) on selected annotations
 
 `remove_annot_data`
 
-Remove properties from the annotations
+Clear selected properties from matched annotations.
 
 #### params:
 
-- `annot_types` (annot) __Annotations__ - Specify annotation types using a ECMAScript regular expression or define them by template annot_update
+- `annot_types` (annot) __Annotations__ - Which annotation types to clean (annotation-type pattern or a template).
 
 - `remove_contents` (bool) __Remove Contents__ - Remove the Contents key. For widget annotations, also removes the TU key
 
-- `remove_keys` (string) __Remove Keys__ - Enter other optional annotation dictionary keys to remove, separated by commas. Safe targets include descriptive or metadata entries (T, Subj, RC, M, CreationDate) and optional visual entries (Border, C, BS, CA, BE). Warning: do not remove required or structural keys (Type, Subtype, Rect, P, StructParent, NM, AP, AS, A, Dest, Popup, IRT) — doing so can corrupt annotations or make the PDF invalid
+- `remove_keys` (string) __Remove Keys__ - Enter other optional annotation dictionary keys to remove, separated by commas. Safe targets include descriptive or metadata entries (T, Subj, RC, M, CreationDate) and optional visual entries (Border, C, BS, CA, BE). On widget annotations, T is the form field name and is never removed. Warning: do not remove required or structural keys (Type, Subtype, Rect, P, StructParent, NM, AP, AS, A, Dest, Popup, IRT) — doing so can corrupt annotations or make the PDF invalid
 
-  - ____  - None
-  - __T,Subj,RC__  - Descriptive text (T, Subj, RC)
-  - __M,CreationDate__  - Dates (M, CreationDate)
-  - __State,StateModel__  - Text annotation state (State, StateModel)
-  - __Border,C,BS,CA__  - Visual style (Border, C, BS, CA)
+  - ____  - Leave this value empty (no selection).
+  - __T,Subj,RC__  - Clear annotation descriptive keys T, Subj, and RC. Widget field names (T) are kept.
+  - __M,CreationDate__  - Clear annotation date keys M and CreationDate.
+  - __State,StateModel__  - Clear text-annotation state keys State and StateModel.
+  - __Border,C,BS,CA__  - Clear annotation visual style keys Border, C, BS, and CA.
 
 
 #### example:
@@ -610,7 +796,7 @@ Remove properties from the annotations
         },
         {
             "name": "remove_keys",
-            "value": "M,CreationDate"
+            "value": "State,StateModel"
         }
     ]
 }
@@ -623,7 +809,7 @@ Flatten the visual representation of annotations into the content layer. This pr
 
 #### params:
 
-- `annot_types` (annot) __Annotations__ - Specify annotation types using a ECMAScript regular expression or define them by template annot_update
+- `annot_types` (annot) __Annotations__ - Which annotation types to flatten (annotation-type pattern or a template). Link, Widget, and Popup annotations are commonly excluded.
 
 #### example:
 ```
@@ -645,24 +831,24 @@ Create link annotations from web addresses and email patterns found in the page 
 
 #### params:
 
-- `url_regex` (string) __URL Pattern__ - Specify a ECMAScript regular expression to identify web or email links in the content. The matched text will be used as the link target unless overridden by the URL Address or modified by adding the URL Prefix
+- `url_regex` (string) __URL Pattern__ - Pattern that matches web or email addresses in the content. Matched text becomes a link annotation.
 
-  - __^(((http(s)?|ftp):\/\/)|(mailto:)|www.)[^\s\/$.?#].[^\s]*__ 
-  - __^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}__ 
+  - __^(((http(s)?|ftp):\/\/)|(mailto:)|www.)[^\s\/$.?#].[^\s]*__  - Detect http(s), ftp, mailto, and www. links in page text.
+  - __^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}__  - Detect email addresses in page text.
 
 
 - `url_prefix` (string) __URL Prefix__ - Prepend this prefix to the detected URL or email if it does not already begin with a known scheme (e.g., http, mailto). This is useful for ensuring that URLs are correctly formatted
 
-  - ____ 
-  - __http://__ 
-  - __https://__ 
-  - __ftp://__ 
-  - __file://__ 
-  - __mailto:__ 
-  - __tel:__ 
-  - __data:__ 
-  - __ws://__ 
-  - __wss://__ 
+  - ____  - Do not prepend a URL scheme; keep detected addresses as written.
+  - __http://__  - Prepend http:// when creating the link URI.
+  - __https://__  - Prepend https:// when creating the link URI.
+  - __ftp://__  - Prepend ftp:// when creating the link URI.
+  - __file://__  - Prepend file:// when creating the link URI.
+  - __mailto:__  - Prepend mailto: when creating the link URI.
+  - __tel:__  - Prepend tel: when creating the link URI.
+  - __data:__  - Prepend data: when creating the link URI.
+  - __ws://__  - Prepend ws:// when creating the link URI.
+  - __wss://__  - Prepend wss:// when creating the link URI.
 
 
 - `url` (string) __URL Address__ - Set the destination URL. If this is set, it overrides the matched text and any prefix added by the URL Prefix
@@ -678,7 +864,7 @@ Create link annotations from web addresses and email patterns found in the page 
         },
         {
             "name": "url_prefix",
-            "value": ""
+            "value": "tel:"
         },
         {
             "name": "url",
@@ -695,7 +881,7 @@ Completely remove an annotation from the PDF. Use this action when certain annot
 
 #### params:
 
-- `annot_types` (annot) __Annotations__ - Specify annotation types using a ECMAScript regular expression or define them by template annot_update
+- `annot_types` (annot) __Annotations__ - Which annotation types to delete (annotation-type pattern or a template).
 
 #### example:
 ```
@@ -719,7 +905,7 @@ Completely remove an annotation from the PDF. Use this action when certain annot
 
 `delete_bookmarks`
 
-Delete all bookmarks from the document
+Remove all bookmarks from the document outline.
 
 #### example:
 ```
@@ -735,17 +921,17 @@ Create bookmarks from the tag tree hierarchy
 
 #### params:
 
-- `tag_1` (tag) __Level 1__ - Define tag types using a ECMAScript regular expression or specify them by template
+- `tag_1` (tag) __Level 1__ - Level-1 bookmark source: tag-name pattern or a template (typically H1).
 
-- `tag_2` (tag) __Level 2__ - Define the tag that represents second level
+- `tag_2` (tag) __Level 2__ - Level-2 bookmark source (typically H2).
 
-- `tag_3` (tag) __Level 3__ - Define the tag that represents third level
+- `tag_3` (tag) __Level 3__ - Level-3 bookmark source (typically H3).
 
-- `tag_4` (tag) __Level 4__ - Define the tag that represents fourth level
+- `tag_4` (tag) __Level 4__ - Level-4 bookmark source (typically H4).
 
-- `tag_5` (tag) __Level 5__ - Define the tag that represents fifth level
+- `tag_5` (tag) __Level 5__ - Level-5 bookmark source (typically H5).
 
-- `tag_6` (tag) __Level 6__ - Define the tag that represents sixth level
+- `tag_6` (tag) __Level 6__ - Level-6 bookmark source (typically H6).
 
 - `overwrite` (bool) __Overwrite__ - Replace existing bookmarks if they already exist
 
@@ -795,13 +981,13 @@ Create bookmarks from the tag tree hierarchy
 
 `set_content_language`
 
-Set the content language
+Set the natural language on marked content for matched page objects.
 
 #### params:
 
 - `object_types` (object) __Objects__ - Define the objects by the template object_update
 
-- `lang` (lang) __Language__ - Content language
+- `lang` (lang) __Language__ - BCP 47 tag written as Lang on marked content: updates an existing Lang dict, adds Lang to the outermost property dict on the object, or creates a new Span mark with Lang when no suitable mark exists.
 
 - `overwrite` (bool) __Overwrite__ - Replace the current language if it already exists
 
@@ -821,6 +1007,58 @@ Set the content language
         {
             "name": "overwrite",
             "value": false
+        }
+    ]
+}
+```
+### Remove Content Properties
+
+`remove_content_data`
+
+Clear selected properties (such as Alt, ActualText, Lang, or E) from marked content on matched page objects.
+
+#### params:
+
+- `object_types` (object) __Objects__ - Which page objects are cleaned (object-type pattern or a template).
+
+- `accept_alternate_desc` (bool) __Remove Alternate Description__ - Remove Alt (alternate description) from marked-content property dictionaries.
+
+- `accept_actual_text` (bool) __Remove Actual Text__ - Remove ActualText from marked-content property dictionaries.
+
+- `accept_expansion_text` (bool) __Remove Expansion Text__ - Remove expansion text (E) from marked-content property dictionaries.
+
+- `accept_lang` (bool) __Remove Language__ - Remove Lang from marked-content property dictionaries.
+
+- `name` (string) __Remove Property Name__ - Remove a specific property key from marked-content dictionaries (for example a custom key). Does not remove MCID.
+
+#### example:
+```
+{
+    "name": "remove_content_data",
+    "params": [
+        {
+            "name": "object_types",
+            "value": ".*"
+        },
+        {
+            "name": "accept_alternate_desc",
+            "value": false
+        },
+        {
+            "name": "accept_actual_text",
+            "value": false
+        },
+        {
+            "name": "accept_expansion_text",
+            "value": false
+        },
+        {
+            "name": "accept_lang",
+            "value": false
+        },
+        {
+            "name": "name",
+            "value": ""
         }
     ]
 }
@@ -851,17 +1089,17 @@ Completely remove a content from the PDF
 
 `artifact_content`
 
-Mark defined content as an artifact
+Mark matched page content as an artifact so assistive technologies skip it.
 
 #### params:
 
-- `object_types` (object) __Objects__ - Specify the objects using the object_update template
+- `object_types` (object) __Objects__ - Objects filter: matching objects are marked Artifact; non-matching objects are unchanged.
 
 - `artifact_type` (int) __Mark as__ - Mark the content as an artifact, header, or footer
 
-  - __0__  - Artifact
-  - __1__  - Header
-  - __2__  - Footer
+  - __0__  - Classify matched content as a general Artifact.
+  - __1__  - Classify matched content as a Pagination Header artifact.
+  - __2__  - Classify matched content as a Pagination Footer artifact.
 
 
 #### example:
@@ -878,10 +1116,10 @@ Mark defined content as an artifact
                             "query": {
                                 "$and": [
                                     {
-                                        "$0_artifact": "false"
+                                        "$0_mcid": "-1"
                                     },
                                     {
-                                        "$0_mcid": "-1"
+                                        "$0_artifact": "false"
                                     }
                                 ],
                                 "param": [
@@ -905,38 +1143,16 @@ Mark defined content as an artifact
 
 `flatten_xobject`
 
-Flatten Form XObjects
+Expand matched Form XObjects into plain page objects on the parent content stream.
 
 #### params:
 
-- `object_types` (object) __Objects__ - Define the objects by the template object_update
+- `object_types` (object) __XObjects__ - Define the objects by the template object_update
 
 #### example:
 ```
 {
     "name": "flatten_xobject",
-    "params": [
-        {
-            "name": "object_types",
-            "value": "^pds_form$"
-        }
-    ]
-}
-```
-### Clone Form XObjects
-
-`clone_xobject`
-
-Clone Form XObjects
-
-#### params:
-
-- `object_types` (object) __Objects__ - Define the objects by the template object_update
-
-#### example:
-```
-{
-    "name": "clone_xobject",
     "params": [
         {
             "name": "object_types",
@@ -957,17 +1173,17 @@ Clean up marked content on page objects and resolve conflicts between artifact m
 
 - `flags` (flag) __Cleanup__ - Specify types of marked content to remove
 
-  - __8__  - Remove Invalid MCID
-  - __4__  - Remove Custom Content Mark
-  - __1__  - Remove MCID
-  - __2__  - Remove Artifact
+  - __8__  - Remove invalid MCID entries from marked content.
+  - __4__  - Remove non-standard custom content marks.
+  - __1__  - Remove MCID from the matched marked-content sequence.
+  - __2__  - Remove Artifact marking from the matched sequence.
 
 
 - `content_mode` (string) __Fix conflicted MCIDs__ - Choose whether conflicting artifact and tagged content should remain tagged real content or become an artifact
 
-  - __none__  - None
-  - __tagged__  - Keep as tagged content
-  - __artifact__  - Mark as artifact
+  - __none__  - Leave this value empty (no selection).
+  - __tagged__  - After fixing marks, keep the content tagged when a real structure tag references the MCID. If it does not, remove the MCID and leave the content as an artifact.
+  - __artifact__  - After fixing marks, mark the content as an artifact.
 
 
 - `sync_tag_names` (bool) __Sync content tag names__ - Rename marked content tag names to match the linked structure tag type (for example content mark H1 when the structure tag is P)
@@ -1021,11 +1237,11 @@ Change the fill and/or stroke color of specified content objects
         },
         {
             "name": "fill_color",
-            "value": "RGB(0,0,0)"
+            "value": ""
         },
         {
             "name": "stroke_color",
-            "value": "RGB(0,0,0)"
+            "value": ""
         }
     ]
 }
@@ -1034,7 +1250,7 @@ Change the fill and/or stroke color of specified content objects
 
 `split_content`
 
-Split specified content objects
+Splits one text object into several so each piece can be tagged separately — for example when several words share a single text run and only part of it should become real content.
 
 #### params:
 
@@ -1080,7 +1296,7 @@ Split specified content objects
 
 `pdf_to_html`
 
-Convert a PDF to HTML
+Convert the PDF to HTML, preserving structure and layout where possible.
 
 #### params:
 
@@ -1095,9 +1311,23 @@ Convert a PDF to HTML
   - __2__ - Layout defined by PDF Tags
 
 
+- `width` (int) __Page Width__ - Page width for HTML layout
+
+- `image_format` (int) __Image Format__ - Format for images generated during HTML export
+
+  - __1__ - PNG
+  - __2__ - JPEG
+
+
+- `image_quality` (int) __JPEG Quality__ - JPEG quality (1-100), used when image format is JPEG
+
 - `template` (template) __Template__ - Load the template from a file as the current template. If the file is empty, the default template will be applied
 
 - `preflight` (bool) __Preflight__ - Preflight the document and merge its preflight values with the current template
+
+- `reader` (bool) __Reading view__ - Accessible reader for people with restricted vision or learning disabilities. Shows the PDF as flowing text with text size, contrast, and reading profiles.
+
+- `derivation_fallback_to_responsive` (bool) __Derivation: fall back when untagged__ - If HTML layout is Derivation and the PDF has no structure-tree content, use responsive HTML instead of empty derivation. Independent of Reading view.
 
 - `flags` (flag) __Conversion Flags__ - Define conversion flags
 
@@ -1122,7 +1352,7 @@ Convert a PDF to HTML
 
 `pdf_to_json`
 
-Convert a PDF to JSON
+Convert the PDF to JSON for structured content extraction.
 
 #### params:
 
@@ -1153,6 +1383,64 @@ Convert a PDF to JSON
     "name": "pdf_to_json"
 }
 ```
+### PDF to EPUB
+
+`pdf_to_epub`
+
+Convert a tagged PDF to EPUB 3 for e-readers and reflowable reading.
+
+#### params:
+
+- `input_pdf` (file_path) __Input PDF__ - Specify the input PDF file path
+
+- `output_epub` (file_path) __Output EPUB__ - Specify the output EPUB file path
+
+- `image_format` (int) __Image Format__ - Figure image format for EPUB export
+
+  - __1__ - PNG
+  - __2__ - JPEG
+
+
+- `image_quality` (int) __JPEG Quality__ - JPEG quality (1-100), used when image format is JPEG
+
+#### example:
+```
+{
+    "name": "pdf_to_epub"
+}
+```
+### PDF to Markdown
+
+`pdf_to_markdown`
+
+Convert a tagged PDF to Markdown for editing and publishing workflows.
+
+#### params:
+
+- `input_pdf` (file_path) __Input PDF__ - Specify the input PDF file path
+
+- `output_md` (file_path) __Output Markdown__ - Specify the output Markdown file path
+
+- `image_format` (int) __Image Format__ - Figure image format for Markdown export
+
+  - __1__ - PNG
+  - __2__ - JPEG
+
+
+- `image_quality` (int) __JPEG Quality__ - JPEG quality (1-100), used when image format is JPEG
+
+- `flags` (flag) __Conversion Flags__ - Specify flags for Markdown export
+
+  - __1__ - Embed images as base64
+  - __2__ - Always emit HTML tables
+
+
+#### example:
+```
+{
+    "name": "pdf_to_markdown"
+}
+```
 </div>
 
 <div id="md-fonts">
@@ -1171,13 +1459,15 @@ Embed and fix all fonts used in the document to ensure consistent rendering and 
 
 - `add_missing_unicode` (bool) __Fix ToUnicode Mappings__ - Rebuild the ToUnicode CMap for fonts with missing Unicode mappings for used character codes.
 
-- `type0_cid_system_info` (bool) __Type 0 CIDSystemInfo__ - UA1:7.21.3.1: A Type 0 font dictionary with encoding other than Identity-H and Identity-V failure condition. 
+- `type0_cid_system_info` (bool) __Type 0 CIDSystemInfo__ - Repair Type 0 font CIDSystemInfo (PDF/UA 31-001–003).
 
-- `type2_cid_to_gid_map` (bool) __Type 2 CIDToGIDMap__ - UA1:7.21.3.2: A Type 2 CID font CIDToGIDMap failure condition
+- `type2_cid_to_gid_map` (bool) __Type 2 CIDToGIDMap__ - Repair Type 2 CIDToGIDMap (PDF/UA 31-004–005).
 
-- `glyph_widths` (bool) __Glyph Widths__ - UA1:7.21.5: For one or more glyphs, the glyph width information in the font dictionary and in the embedded font program differ by more than 1/1000 unit
+- `cidset` (bool) __CIDSet__ - Rewrite an existing CIDSet so it lists every CID present in the embedded CID font program (PDF/UA 7.21.4.2 test 2). A missing CIDSet is left unchanged.
 
-- `notdef_glyph` (bool) __Reference the .notdef glyph__ - UA1:7.21.8: One or more characters used in text showing operators reference the .notdef glyph
+- `glyph_widths` (bool) __Glyph Widths__ - Fix inconsistent glyph widths (PDF/UA 31-016).
+
+- `notdef_glyph` (bool) __Reference the .notdef glyph__ - Remove .notdef characters from page text (PDF/UA 31-030).
 
 #### example:
 ```
@@ -1201,6 +1491,10 @@ Embed and fix all fonts used in the document to ensure consistent rendering and 
             "value": true
         },
         {
+            "name": "cidset",
+            "value": true
+        },
+        {
             "name": "glyph_widths",
             "value": true
         },
@@ -1215,17 +1509,17 @@ Embed and fix all fonts used in the document to ensure consistent rendering and 
 
 `set_unicode_for_charcode`
 
-Set the Unicode mapping for a specific charcode
+Set or remove Unicode mapping for a charcode, or for all used charcodes when Charcode Number is -1
 
 #### params:
 
-- `font_names` (font) __Fonts__ - Specify the fonts using a ECMAScript regular expression or define them by template font_update
+- `font_names` (font) __Fonts__ - Which fonts receive the mapping.
 
-- `charcode` (int) __Charcode Number__ - Specify the charcode for which to set the Unicode mapping
+- `charcode` (int) __Charcode Number__ - Charcode to update, or -1 for all unique charcodes used by the font in the document
 
-- `unicode_value` (string) __Unicode Value__ - Specify the Unicode value to set for the charcode
+- `unicode_value` (string) __Unicode Value__ - Unicode for the charcode. Leave empty and enable Overwrite to remove the explicit ToUnicode mapping
 
-- `overwrite` (bool) __Overwrite__ - Replace existing Unicode mappings if they already exist
+- `overwrite` (bool) __Overwrite__ - Replace existing Unicode mappings, or remove them when Unicode Value is empty
 
 #### example:
 ```
@@ -1253,6 +1547,102 @@ Set the Unicode mapping for a specific charcode
 ```
 </div>
 
+<div id="md-list">
+
+## List
+
+### Fix List Tag
+
+`fix_list_tag`
+
+Fix PDF/UA list structure issues for List (L) and its list items
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Limits which List tags are processed, using a tag-name pattern (default: list roots named L only).
+
+- `flatten_list` (bool) __Flatten List Structure__ - Convert the list hierarchy (L->Div, LI->Div) to flatten incorrectly formatted lists
+
+- `join_captions` (bool) __Join Captions__ - Merge multiple Caption elements under one list into a single Caption
+
+- `fix_nested` (string) __Fix Invalid Nesting__ - Resolve issues with disallowed tags nested within list
+
+  - __none__  - Keep invalid nested content unchanged
+  - __move__  - Move unsupported children out of L and normalize LI children into LBody
+  - __artifact__  - Artifact invalid nested content and remove invalid structure nodes
+
+
+#### example:
+```
+{
+    "name": "fix_list_tag",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": "^L$"
+        },
+        {
+            "name": "flatten_list",
+            "value": false
+        },
+        {
+            "name": "join_captions",
+            "value": false
+        },
+        {
+            "name": "fix_nested",
+            "value": "none"
+        }
+    ]
+}
+```
+### Set List Numbering
+
+`set_list_attribute`
+
+Attributes governing the numbering of lists
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which List tags receive the attribute (tag-name pattern or a template).
+
+- `list_numbering` (string) __List Numbering__ - The numbering system used to generate the content of the Lbl (Label) elements in an autonumbered list, or the symbol used to identify each item in an unnumbered list.
+
+  - __None__  - Lbl elements (if present) contain arbitrary text not subject to any numbering scheme
+  - __Disc__  - Solid circular bullet
+  - __Circle__  - Open circular bullet
+  - __Square__  - Solid square bullet
+  - __Decimal__  - Decimal arabic numerals (1–9, 10–99, …)
+  - __UpperRoman__  - Uppercase roman numerals (I, II, III, IV, …)
+  - __LowerRoman__  - Lowercase roman numerals (i, ii, iii, iv, …)
+  - __UpperAlpha__  - Uppercase letters (A, B, C, …)
+  - __LowerAlpha__  - Lowercase letters (a, b, c, …)
+
+
+- `overwrite` (bool) __Overwrite__ - Replace the current list numbering attribute if it already exists
+
+#### example:
+```
+{
+    "name": "set_list_attribute",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": "^L$"
+        },
+        {
+            "name": "list_numbering",
+            "value": "None"
+        },
+        {
+            "name": "overwrite",
+            "value": false
+        }
+    ]
+}
+```
+</div>
+
 <div id="md-metadata">
 
 ## Metadata
@@ -1261,33 +1651,33 @@ Set the Unicode mapping for a specific charcode
 
 `set_doc_info`
 
-Set document metadata and properties
+Set document Info fields such as author, title, subject, keywords, producer, and creator.
 
 #### params:
 
-- `set_author` (bool) __Set Author__ - Set the document author
+- `set_author` (bool) __Set Author__ - Enable to write the Author field.
 
-- `author` (string) __Author__ - Specify the author
+- `author` (string) __Author__ - Author name written to document properties.
 
-- `set_title` (bool) __Set Title__ - Set the document title
+- `set_title` (bool) __Set Title__ - Enable to write the Title field.
 
-- `title` (string) __Title__ - Specify the title
+- `title` (string) __Title__ - Title written to document properties.
 
-- `set_subject` (bool) __Set Subject__ - Set the document subject
+- `set_subject` (bool) __Set Subject__ - Enable to write the Subject field.
 
-- `subject` (string) __Subject__ - Specify the subject
+- `subject` (string) __Subject__ - Subject written to document properties.
 
-- `set_keywords` (bool) __Set Keywords__ - Set the document keywords
+- `set_keywords` (bool) __Set Keywords__ - Enable to write the Keywords field.
 
-- `keywords` (string) __Keywords__ - Specify the keywords
+- `keywords` (string) __Keywords__ - Keywords written to document properties.
 
-- `set_producer` (bool) __Set Producer__ - Set the document producer
+- `set_producer` (bool) __Set Producer__ - Enable to write the Producer field.
 
-- `producer` (string) __Producer__ - Specify the producer name
+- `producer` (string) __Producer__ - Producer name written to document properties.
 
-- `set_creator` (bool) __Set Creator__ - Set the document creator
+- `set_creator` (bool) __Set Creator__ - Enable to write the Creator field.
 
-- `creator` (string) __Creator__ - Specify the creator
+- `creator` (string) __Creator__ - Creator name written to document properties.
 
 #### example:
 ```
@@ -1345,22 +1735,64 @@ Set document metadata and properties
     ]
 }
 ```
+### Set Custom Metadata
+
+`set_custom_metadata`
+
+Declare a custom XMP namespace, write a custom property into the document XMP metadata, or both. For example a classification, a project ID, or the TDMRep text and data mining reservation. Add the action several times to set more properties.
+
+#### params:
+
+- `namespace` (string) __Namespace__ - Namespace prefix, for example tdm or acme. Leave empty when Name already contains the prefix (prefix:name).
+
+- `namespace_url` (string) __Namespace URL__ - URL of the namespace, for example http://www.w3.org/ns/tdmrep/. Declares the namespace or replaces its URL. Leave empty when the namespace is already declared in the document metadata.
+
+- `name` (string) __Name__ - Property name, for example reservation, or with the prefix, for example tdm:reservation. Leave empty to only declare the namespace.
+
+- `value` (string) __Value__ - Value of the property. Leave empty to remove the property. When the document PDF/A extension schema defines the property type, the value is written in that type.
+
+#### example:
+```
+{
+    "name": "set_custom_metadata",
+    "params": [
+        {
+            "name": "namespace",
+            "value": ""
+        },
+        {
+            "name": "namespace_url",
+            "value": ""
+        },
+        {
+            "name": "name",
+            "value": ""
+        },
+        {
+            "name": "value",
+            "value": ""
+        }
+    ]
+}
+```
 ### Set PDF Version
 
 `set_pdf_version`
 
-Set the PDF version
+Set the PDF file version. Crossing 1.7 and 2.0 always converts structure namespaces and PDF 2.0-only tag types. Optionally convert intra-document destinations to or from structure destinations (/SD). Downgrade from 2.0 to 1.7 is lossy.
 
 #### params:
 
 - `version_number` (int) __PDF Version__ - Choose the PDF version designation
 
-  - __14__  - PDF 1.4
-  - __15__  - PDF 1.5
-  - __16__  - PDF 1.6
-  - __17__  - PDF 1.7
-  - __20__  - PDF 2.0
+  - __14__  - Set the PDF version to 1.4.
+  - __15__  - Set the PDF version to 1.5.
+  - __16__  - Set the PDF version to 1.6.
+  - __17__  - Set the PDF version to 1.7.
+  - __20__  - Set the PDF version to 2.0.
 
+
+- `convert_structure_dests` (bool) __Convert Structure Destinations__ - When upgrading to PDF 2.0, set /SD on intra-document GoTo and named destinations (recommended for PDF/UA-2). When downgrading below 2.0, remove /SD and restore page destinations.
 
 #### example:
 ```
@@ -1370,6 +1802,10 @@ Set the PDF version
         {
             "name": "version_number",
             "value": 17
+        },
+        {
+            "name": "convert_structure_dests",
+            "value": true
         }
     ]
 }
@@ -1378,15 +1814,16 @@ Set the PDF version
 
 `set_pdf_ua_standard`
 
-Set the PDF/UA identifier
+Declare the document as PDF/UA compliant by writing the standard identifier to metadata.
 
 #### params:
 
 - `part_number` (string) __Part Identifier__ - Specify the part number of the International Standard to which the file conforms
 
-  - ____  - Remove PDF/UA Part Number
-  - __1__  - Set PDF/UA-1
-  - __2__  - Set PDF/UA-2
+  - ____  - Clear the PDF/UA identifier from XMP metadata.
+  - __auto__  - Set PDF/UA-1 or PDF/UA-2 from the document PDF version.
+  - __1__  - Write the PDF/UA-1 compliance identifier to XMP.
+  - __2__  - Write the PDF/UA-2 compliance identifier to XMP.
 
 
 - `rev_number` (string) __Rev Number__ - Specify the four-digit year of publication or revision (ignored for part 1)
@@ -1402,16 +1839,16 @@ Set the PDF/UA identifier
         },
         {
             "name": "rev_number",
-            "value": "2023"
+            "value": "2024"
         }
     ]
 }
 ```
-### Set Suspect Value
+### Set MarkInfo and Suspects
 
 `set_suspect_value`
 
-Fix the document MarkInfo dictionary and Suspects entry
+Sets MarkInfo/Marked to true and MarkInfo/Suspects to false
 
 #### example:
 ```
@@ -1453,11 +1890,23 @@ Repair, normalize, and optionally reset document XMP metadata for improved compl
     ]
 }
 ```
+### Fix Associated File Descriptions
+
+`fix_associated_file_desc`
+
+Ensure every embedded file specification has a non-empty Desc entry (PDF/UA-2 8.14.1).
+
+#### example:
+```
+{
+    "name": "fix_associated_file_desc"
+}
+```
 ### Fix Display Document Title
 
 `set_display_doc_title`
 
-Fix the ViewerPreferences dictionary
+Show the document title in the window caption (ViewerPreferences DisplayDocTitle).
 
 #### example:
 ```
@@ -1469,11 +1918,11 @@ Fix the ViewerPreferences dictionary
 
 `set_language`
 
-Set the document language
+Set the default natural language for the document in document metadata.
 
 #### params:
 
-- `lang` (lang) __Language__ - Document language
+- `lang` (lang) __Language__ - BCP 47 language tag written to document metadata.
 
 - `overwrite` (bool) __Overwrite__ - Replace the current language if it already exists
 
@@ -1497,18 +1946,18 @@ Set the document language
 
 `set_title`
 
-Set the document title
+Set the document Title in the document properties and enables show-title in the window caption. The title can be custom text, taken from a description tag, or derived from the file name.
 
 #### params:
 
 - `title_type` (int) __Title__ - Define a source for detecting the document title
 
-  - __0__  - Define a custom title
-  - __1__  - Use text from the first matching tag
-  - __2__  - Get title from the file name
+  - __0__  - Use the custom title string supplied in the action parameters.
+  - __1__  - Take the document title from the first tag that matches the Tags filter.
+  - __2__  - Derive the document title from the PDF file name.
 
 
-- `custom_text` (string) __Custom Title__ - Custom title
+- `custom_text` (string) __Custom Title__ - Fixed title string when Title is custom text.
 
 - `description_tag` (string) __Use Text from Tag__ - Define the tag type whose content is used for the title text
 
@@ -1548,24 +1997,40 @@ Set the document title
 
 `rotate_pages`
 
-Rotate pages
+Rotate matched pages to a fixed angle or by a relative offset.
 
 #### params:
 
-- `object_types` (object) __Pages__ - Select pages using ECMAScript regular expression or by defining anchors in a template
+- `split_type` (int) __Select by__ - Choose whether matched pages come from page numbers, page content, or structure tags. Only one filter is used.
 
-- `rotation_type` (int) __Rotation Type__ - Specify the type of rotation
+  - __0__  - Match each page whose page number matches the Pages pattern.
+  - __1__  - Match each page that contains a matching structure tag.
+  - __2__  - Match each page that contains a matching page object.
 
-  - __0__  - Set rotation angle
-  - __1__  - Rotate by angle
+
+- `page_numbers` (string) __Pages__ - Page-number regex that selects pages. Used when Select by is Pages. 1-based page numbers (every page, even/odd, or a custom pattern).
+
+  - __.*__  - Match every page.
+  - __^(\d*[02468])$__  - Match even page numbers (2, 4, 6, …).
+  - __^(\d*[13579])$__  - Match odd page numbers (1, 3, 5, …).
 
 
-- `rotation_angle` (int) __Rotation Angle__ - Specify the rotation angle
+- `tag_names` (tag) __Tags__ - Structure tags that select pages. Used when Select by is Tags.
 
-  - __0__  - 0 degrees
-  - __90__  - 90 degrees
-  - __180__  - 180 degrees
-  - __270__  - 270 degrees
+- `object_types` (object) __Objects__ - Page objects that select pages. Used when Select by is Content. Regex matches object type (pds_text, pds_image, …); a template uses object_update. A template can test $page_orientation or $page_rotation.
+
+- `rotation_type` (int) __Rotation Type__ - Set rotation applies the absolute angle; Rotate by angle adds to the current page rotation.
+
+  - __0__  - Set each page’s Rotate entry to the absolute angle below.
+  - __1__  - Add the angle below relative to the page’s current Rotate value.
+
+
+- `rotation_angle` (int) __Rotation Angle__ - Target or delta angle: 0, 90, 180, or 270 degrees.
+
+  - __0__  - Use a page rotation of 0°.
+  - __90__  - Use a page rotation of 90°.
+  - __180__  - Use a page rotation of 180°.
+  - __270__  - Use a page rotation of 270°.
 
 
 #### example:
@@ -1573,6 +2038,18 @@ Rotate pages
 {
     "name": "rotate_pages",
     "params": [
+        {
+            "name": "split_type",
+            "value": 0
+        },
+        {
+            "name": "page_numbers",
+            "value": ".*"
+        },
+        {
+            "name": "tag_names",
+            "value": "^H1$"
+        },
         {
             "name": "object_types",
             "value": ".*"
@@ -1596,13 +2073,41 @@ Correct the orientation of selected pages and normalize their transformation mat
 
 #### params:
 
-- `object_types` (object) __Pages__ - Select pages using ECMAScript regular expression or by defining anchors in a template
+- `split_type` (int) __Select by__ - Choose whether matched pages come from page numbers, page content, or structure tags. Only one filter is used.
+
+  - __0__  - Match each page whose page number matches the Pages pattern.
+  - __1__  - Match each page that contains a matching structure tag.
+  - __2__  - Match each page that contains a matching page object.
+
+
+- `page_numbers` (string) __Pages__ - Page-number regex that selects pages. Used when Select by is Pages. 1-based page numbers (every page, even/odd, or a custom pattern).
+
+  - __.*__  - Match every page.
+  - __^(\d*[02468])$__  - Match even page numbers (2, 4, 6, …).
+  - __^(\d*[13579])$__  - Match odd page numbers (1, 3, 5, …).
+
+
+- `tag_names` (tag) __Tags__ - Structure tags that select pages. Used when Select by is Tags.
+
+- `object_types` (object) __Objects__ - Page objects that select pages. Used when Select by is Content. Regex matches object type (pds_text, pds_image, …); a template uses object_update. A template can test $page_orientation or $page_rotation.
 
 #### example:
 ```
 {
     "name": "fix_page_orientation",
     "params": [
+        {
+            "name": "split_type",
+            "value": 0
+        },
+        {
+            "name": "page_numbers",
+            "value": ".*"
+        },
+        {
+            "name": "tag_names",
+            "value": "^H1$"
+        },
         {
             "name": "object_types",
             "value": ".*"
@@ -1614,13 +2119,29 @@ Correct the orientation of selected pages and normalize their transformation mat
 
 `split_pages`
 
-Split a PDF into multiple documents based on defined page rules or template anchors
+Split the PDF into multiple files at pages that contain matching content or tags. Each range is saved as name_from-to.pdf.
 
 #### params:
 
-- `base_pdf` (file_path) __Output Path__ - Specify the output folder based on the input file pathh
+- `base_pdf` (file_path) __Output Path__ - Base path (folder + file name without extension) for the split PDFs. Each part is saved as name_from-to.pdf.
 
-- `object_types` (object) __Splitters__ - Specify split rules using ECMAScript regular expression for page numbers or template-defined anchors
+- `split_type` (int) __Split by__ - Choose whether split points come from page numbers, page content, or structure tags. Only one filter is used.
+
+  - __0__  - Start a new file on each page whose page number matches the Pages pattern.
+  - __1__  - Start a new file on each page that contains a matching structure tag.
+  - __2__  - Start a new file on each page that contains a matching page object.
+
+
+- `page_numbers` (string) __Pages__ - Page-number regex that marks a split. Used when Split by is Pages. 1-based page numbers (every page, even/odd, or a custom pattern).
+
+  - __.*__  - Match every page.
+  - __^(\d*[02468])$__  - Match even page numbers (2, 4, 6, …).
+  - __^(\d*[13579])$__  - Match odd page numbers (1, 3, 5, …).
+
+
+- `tag_names` (tag) __Tags__ - Structure tags that mark a split. Used when Split by is Tags.
+
+- `object_types` (object) __Objects__ - Page objects that mark a split. Used when Split by is Content. Regex matches object type (pds_text, pds_image, …); a template uses object_update.
 
 #### example:
 ```
@@ -1632,8 +2153,66 @@ Split a PDF into multiple documents based on defined page rules or template anch
             "value": ""
         },
         {
+            "name": "split_type",
+            "value": 0
+        },
+        {
+            "name": "page_numbers",
+            "value": ".*"
+        },
+        {
+            "name": "tag_names",
+            "value": "^H1$"
+        },
+        {
             "name": "object_types",
             "value": ".*"
+        }
+    ]
+}
+```
+### Insert Pages
+
+`insert_pages`
+
+Insert pages from one or more PDFs into the current document, keeping structure tags, bookmarks, and annotations when present.
+
+#### params:
+
+- `source_pdf` (file_path) __Source PDF__ - PDF file to insert into the current document. Separate multiple paths with a semicolon (;). Order is preserved. {folder} is the folder of the processed document and {name} its file name without extension; * and ? work in the file name, for example {folder}/attachments/{name}_*.pdf. A macro or pattern which finds no file is skipped. From/To apply only when a single file is given.
+
+- `after` (int) __After page__ - 1-based page number after which pages are inserted. Use 0 to insert before the first page and -1 to append at the end. With multiple source files, only the first file uses this value; the rest append after the previous insert.
+
+- `from` (int) __From page__ - 1-based first page of the source to insert. Used only when Source PDF is a single file. Ignored for a semicolon-separated list (all pages of each file).
+
+- `to` (int) __To page__ - 1-based last page of the source to insert. Use -1 for the last page. Used only when Source PDF is a single file.
+
+- `fix_duplicate_ids` (bool) __Fix duplicate tag IDs__ - When inserting tagged pages, remap structure-element IDs that already exist in the current document and update table Headers that reference them. Off by default because it can slow large merges.
+
+#### example:
+```
+{
+    "name": "insert_pages",
+    "params": [
+        {
+            "name": "source_pdf",
+            "value": ""
+        },
+        {
+            "name": "after",
+            "value": -1
+        },
+        {
+            "name": "from",
+            "value": 1
+        },
+        {
+            "name": "to",
+            "value": -1
+        },
+        {
+            "name": "fix_duplicate_ids",
+            "value": false
         }
     ]
 }
@@ -1652,7 +2231,7 @@ Resolve structural errors in tables to ensure PDF/UA compliance, including span 
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the table tags using a ECMAScript regular expression or define them by template
+- `tag_names` (tag) __Tags__ - Which Table tags are processed (tag-name pattern or a template).
 
 - `flatten_table` (bool) __Flatten Table Structure__ - Convert the table hierarchy (Table->Div, TR->Div) to flatten incorrectly formatted tables
 
@@ -1662,9 +2241,9 @@ Resolve structural errors in tables to ensure PDF/UA compliance, including span 
 
 - `fix_nested` (string) __Fix Invalid Nesting__ - Resolve issues with disallowed tags nested within table
 
-  - __none__  - Do not fix
-  - __move__  - Move invalid nested tags outside the Table element
-  - __artifact__  - Convert invalid nested tags to artifacts
+  - __none__  - Use the preset “Do not fix”.
+  - __move__  - Reparent tags that are not allowed inside Table so the table structure is valid.
+  - __artifact__  - Use the preset “Convert invalid nested tags to artifacts”.
 
 
 #### example:
@@ -1699,18 +2278,18 @@ Resolve structural errors in tables to ensure PDF/UA compliance, including span 
 
 `set_table_header`
 
-Fix table header and data cells
+Converts matched TD/TH cells to header or data cells and sets Scope, RowSpan, and ColSpan table attributes.
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the table cell tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which table cells are updated (tag-name pattern or a template).
 
 - `scope` (string) __Scope__ - Specify whether the header cell applies to a row, column, or both
 
-  - __None__  - None
-  - __Row__  - Row
-  - __Column__  - Column
-  - __Both__  - Both
+  - __None__  - Leave this value empty (no selection).
+  - __Row__  - Associate header cells with the rest of their row (Scope Row).
+  - __Column__  - Associate header cells with the rest of their column (Scope Column).
+  - __Both__  - Associate header cells with both row and column (Scope Both).
 
 
 - `row_span` (int) __RowSpan__ - Set the row span for the cell. Use -1 to keep the existing RowSpan
@@ -1761,13 +2340,13 @@ Provide a summary of the table. Only applicable to Table tags
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the table tags using a ECMAScript regular expression or define them by template
+- `tag_names` (tag) __Tags__ - Which Table tags receive a summary (tag-name pattern or a template).
 
 - `summary_type` (int) __Summary__ - Define a source for detecting the summary
 
-  - __0__  - Define the Custom Summary
-  - __1__  - Use the associated TH content
-  - __2__  - Use the associated tag content
+  - __0__  - Set the table Summary from the custom text parameter.
+  - __1__  - Build the table Summary from associated header (TH) cell text.
+  - __2__  - Build the Summary or ActualText from related tag content.
 
 
 - `custom_text` (string) __Custom Summary__ - Enter custom text as the table summary
@@ -1804,6 +2383,114 @@ Provide a summary of the table. Only applicable to Table tags
 
 ## Tags
 
+### Fix Caption Position
+
+`fix_caption_position`
+
+Move Caption structure children that are neither first nor last to the first (or last) child position (PDF/UA-2 8.2.5.27).
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which parent tags are scanned for Caption children (tag-name pattern or a template).
+
+- `tag_pos` (string) __Caption position__ - Where to move a middle Caption: first or last child.
+
+#### example:
+```
+{
+    "name": "fix_caption_position",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": ".*"
+        },
+        {
+            "name": "tag_pos",
+            "value": "first"
+        }
+    ]
+}
+```
+### Fix Tag PUA Strings
+
+`fix_tag_pua_strings`
+
+Remove or replace Unicode Private Use Area (PUA) code points in structure-tag strings (Alt, ActualText, E, T) and, on a whole-document run, document Info fields (PDF/UA-2 8.4.3, 8.6).
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which tags are scrubbed for Alt, ActualText, E, and T (tag-name pattern or a template).
+
+- `custom_text` (string) __Replacement__ - Text that replaces each PUA code point. Leave empty to strip PUA characters.
+
+#### example:
+```
+{
+    "name": "fix_tag_pua_strings",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": ".*"
+        },
+        {
+            "name": "custom_text",
+            "value": ""
+        }
+    ]
+}
+```
+### Fix FENote
+
+`fix_fenote`
+
+Ensure FENote NoteType is Footnote, Endnote, or None; invent citation↔FENote Ref from Link/Reference structure destinations or unique free-text footnote markers; and make citation↔FENote Ref entries bidirectional (PDF/UA-2 8.2.5.14).
+
+#### example:
+```
+{
+    "name": "fix_fenote"
+}
+```
+### Fix TOCI Ref
+
+`fix_toci_ref`
+
+Add a Ref on each TOCI that lacks one, using the structure destination of a Link under that TOCI (PDF/UA-2 8.2.5.8).
+
+#### example:
+```
+{
+    "name": "fix_toci_ref"
+}
+```
+### Fix Formula MathML AF
+
+`fix_formula_mathml_af`
+
+For Formula associated files with MIME application/mathml+xml, set AFRelationship to Supplement and ensure Desc is non-empty; wrap a MathML math element that is not under Formula.
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which tags are processed (tag-name pattern or a template).
+
+- `overwrite` (bool) __Overwrite__ - Replace AFRelationship and Desc on MathML associated files even when Supplement and Desc are already set
+
+#### example:
+```
+{
+    "name": "fix_formula_mathml_af",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": "^Formula$|^math$"
+        },
+        {
+            "name": "overwrite",
+            "value": false
+        }
+    ]
+}
+```
 ### Apply Standard Tags
 
 `apply_standard_tags`
@@ -1812,7 +2499,7 @@ Changes all non-standard tags to standard tags according to their role mapping
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags are converted (tag-name pattern or a template).
 
 #### example:
 ```
@@ -1834,7 +2521,7 @@ Map the name of structure types used in the document to the selected standard st
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tag types using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tag types get a mapping (tag-name pattern or a template).
 
 - `standard_tag_name` (string) __Standard tag type__ - Specify the standard tag name to which the selected tag will be role-mapped
 
@@ -1864,17 +2551,17 @@ Map the name of structure types used in the document to the selected standard st
 
 `delete_tags`
 
-Delete defined tags
+Remove structure tags that match the Tags filter.
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which structure tags to remove (tag-name pattern or a template).
 
-- `tag_content` (string) __Content__ - Handle the content of deleted tags
+- `tag_content` (string) __Content__ - What happens to page content when the tag is deleted: leave it untagged, or mark it as an artifact.
 
-  - __none__  - Leave content untagged
-  - __move__  - Move nested tags to the parent tag
-  - __artifact__  - Mark content as an artifact
+  - __none__  - When deleting tags, leave linked page content untagged.
+  - __move__  - When deleting tags, promote nested child tags to the parent.
+  - __artifact__  - When deleting tags, artifact the linked page content.
 
 
 #### example:
@@ -1897,16 +2584,22 @@ Delete defined tags
 
 `move_tags`
 
-Move defined tags out of the parent tag
+Move matched child tags out of their parent to another position in the structure tree.
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which child tags are moved (tag-name pattern or a template).
 
 - `tag_pos` (string) __Position__ - Define a new position of the tag
 
-  - __move_up__  - Move tag out of the parent
+  - __move_up__  - Move the matched tag one level up in the structure tree, right after its parent.
+  - __move_out_after__  - Move the matched tag one level up in the structure tree, right after its parent. Same as Move tag out of the parent.
+  - __move_prev__  - Swap the matched tag with the previous child of the same parent. The first child stays in place.
+  - __move_next__  - Swap the matched tag with the next child of the same parent. The last child stays in place.
+  - __move_to__  - Move the matched tag to the position given by Index within the same parent.
 
+
+- `index` (int) __Index__ - 1-based position among all children of the parent (tags, marked content, annotations). An index outside the range leaves the tag where it is.
 
 #### example:
 ```
@@ -1920,6 +2613,10 @@ Move defined tags out of the parent tag
         {
             "name": "tag_pos",
             "value": "move_up"
+        },
+        {
+            "name": "index",
+            "value": "1"
         }
     ]
 }
@@ -1928,11 +2625,11 @@ Move defined tags out of the parent tag
 
 `merge_tags`
 
-Merge neighbouring structure tags in reading order ($0 above $1) by moving children from one tag into another
+Join neighbouring structure tags in reading order ($0 above $1): move children into one tag, or wrap both under a new parent
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Regex: both neighbours must match. Template preset: pair rules in tag_neighbours (cross-page, Note chains). Must match Neighbours — regex with Direct neighbours; presets with the corresponding Neighbours type.
+- `tag_names` (tag_neighbours) __Tags__ - Regex: both neighbours must match. Template preset: pair rules in tag_neighbours (cross-page, Note chains). Must match Neighbours — regex with Direct neighbours; presets with the corresponding Neighbours type.
 
 - `adjacent_type` (string) __Neighbours__ - How neighbouring tag pairs are found. Empty (Direct neighbours): next tag in the structure tree after Skip tags wrappers are ignored, and page content (text, images) between two tags separates them — use with regex Tags. A tag type: consecutive tags of that type in reading order — use with the matching Tags template preset. Skip tags always apply: matching wrappers (NonStruct, Div, …) are stepped over as if they were not in the tree.
 
@@ -1950,18 +2647,20 @@ Merge neighbouring structure tags in reading order ($0 above $1) by moving child
   - ____  - Do not step over any tag; only tags with the same direct parent are paired.
 
 
-- `merge_target` (string) __Merge into__ - Move children into the first or second tag of the pair ($0 is above $1 in reading order)
+- `merge_target` (string) __Merge into__ - Where the pair goes: children into First or Second ($0 above $1), or both tags under a New parent
 
   - __first__  - Move children into the upper tag in reading order; the lower tag is removed (default).
   - __second__  - Move children into the lower tag in reading order; the upper tag is removed.
+  - __new__  - Create a new parent (type from Rename to) and move both tags under it as children.
 
 
-- `tag_name` (string) __Rename to__ - Rename the surviving tag to a new type (empty keeps the current type)
+- `tag_name` (string) __Rename to__ - First/Second: rename the surviving tag (empty keeps its type). New tag: type of the new parent (empty = Div).
 
-  - ____  - Leave the surviving tag type unchanged after merge (default).
-  - __P__  - Rename the surviving tag to P(Paragraph) after merge.
-  - __L__  - Rename the surviving tag to L(List) after merge.
-  - __Table__  - Rename the surviving tag to Table after merge.
+  - ____  - First/Second: leave the surviving tag type unchanged. New tag: create a Div parent (default).
+  - __Div__  - New parent or surviving tag type Div.
+  - __P__  - Rename the surviving tag to P(Paragraph), or use P as the new parent type.
+  - __L__  - Rename the surviving tag to L(List), or use L as the new parent type.
+  - __Table__  - Rename the surviving tag to Table, or use Table as the new parent type.
 
 
 #### example:
@@ -1975,7 +2674,7 @@ Merge neighbouring structure tags in reading order ($0 above $1) by moving child
         },
         {
             "name": "adjacent_type",
-            "value": "Table"
+            "value": "L"
         },
         {
             "name": "skip_tags",
@@ -1987,7 +2686,7 @@ Merge neighbouring structure tags in reading order ($0 above $1) by moving child
         },
         {
             "name": "tag_name",
-            "value": "L"
+            "value": ""
         }
     ]
 }
@@ -1996,13 +2695,13 @@ Merge neighbouring structure tags in reading order ($0 above $1) by moving child
 
 `rename_tags`
 
-Rename tags
+Rename matched structure tags to a new tag type.
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags are renamed (tag-name pattern or a template).
 
-- `tag_name` (string) __Replace with__ - Specify a new tag name
+- `tag_name` (string) __Replace with__ - New structure type name applied to each match.
 
 #### example:
 ```
@@ -2020,29 +2719,92 @@ Rename tags
     ]
 }
 ```
-### Clone Tag XObjects
+### Tag Text
 
-`clone_tag_xobject`
+`tag_text`
 
-Clone Form XObjects in tags
+Find text in the structure tree by regular expression and wrap each match in a new structure tag (default Span). Use a custom type such as Span1 to group matches for follow-up actions (language, Alt, ActualText), then role-map to Span.
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which structure tags to search under (tag-name pattern or a template).
+
+- `text` (string) __Text__ - ECMAScript regular expression searched in the tag's text. Search is case-insensitive by default. Use \\bWord\\b for a whole word. Leave empty to skip.
+
+- `tag_name` (string) __Tag type__ - Structure type of the new tag created around each match. Default Span. Use a custom type (for example Span1) to group matches for later actions, then map it to Span with Set Role Mapping.
+
+  - __Span__  - Create a Span (standard inline tag).
+  - __Span1__  - Create Span1 for grouping; role-map to Span afterward.
+  - __Em__  - Create an Em tag.
+  - __Strong__  - Create a Strong tag.
+
 
 #### example:
 ```
 {
-    "name": "clone_tag_xobject"
+    "name": "tag_text",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": ".*"
+        },
+        {
+            "name": "text",
+            "value": ""
+        },
+        {
+            "name": "tag_name",
+            "value": "Span"
+        }
+    ]
+}
+```
+### Wrap Tags
+
+`wrap_tags`
+
+Insert a new parent tag around each matched structure tag. Multiple matches each get their own parent (not one shared parent).
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which tags are wrapped (tag-name pattern or a template).
+
+- `tag_name` (string) __Parent type__ - Structure type of the new parent created around each match. Empty creates a Div parent.
+
+  - __Div__  - Create a Div parent.
+  - __Sect__  - Create a Sect parent.
+  - __NonStruct__  - Create a NonStruct parent.
+  - __Part__  - Create a Part parent.
+  - __Art__  - Create an Art parent.
+
+
+#### example:
+```
+{
+    "name": "wrap_tags",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": ".*"
+        },
+        {
+            "name": "tag_name",
+            "value": "Div"
+        }
+    ]
 }
 ```
 ### Set Tag Language
 
 `set_tag_language`
 
-Set the tag language
+Set the natural language (Lang) on matched structure tags.
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags receive Lang (tag-name pattern or a template).
 
-- `lang` (lang) __Language__ - Tag language
+- `lang` (lang) __Language__ - BCP 47 language tag written on the matched tag.
 
 - `overwrite` (bool) __Overwrite__ - Replace the current language if it already exists
 
@@ -2066,6 +2828,74 @@ Set the tag language
     ]
 }
 ```
+### Set Expansion Text
+
+`set_expansion_text`
+
+Set the expansion text (E) on matched structure tags, the full form of an abbreviation or acronym.
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which tags receive expansion text (tag-name pattern or a template).
+
+- `custom_text` (string) __Expansion text__ - Full form of the abbreviation or acronym written on the matched tag.
+
+- `overwrite` (bool) __Overwrite__ - Replace the expansion text if it already exists
+
+#### example:
+```
+{
+    "name": "set_expansion_text",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": "^Span$"
+        },
+        {
+            "name": "custom_text",
+            "value": ""
+        },
+        {
+            "name": "overwrite",
+            "value": false
+        }
+    ]
+}
+```
+### Set Tag Title
+
+`set_tag_title`
+
+Set the title (T) on matched structure tags.
+
+#### params:
+
+- `tag_names` (tag) __Tags__ - Which tags receive a title (tag-name pattern or a template).
+
+- `custom_text` (string) __Title__ - Title written on the matched tag.
+
+- `overwrite` (bool) __Overwrite__ - Replace the title if it already exists
+
+#### example:
+```
+{
+    "name": "set_tag_title",
+    "params": [
+        {
+            "name": "tag_names",
+            "value": ".*"
+        },
+        {
+            "name": "custom_text",
+            "value": ""
+        },
+        {
+            "name": "overwrite",
+            "value": false
+        }
+    ]
+}
+```
 ### Set Tag ID
 
 `set_tag_id`
@@ -2074,7 +2904,7 @@ Generate a unique ID key for specific tags, such as Note tags required in PDF/UA
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags receive an ID (tag-name pattern or a template).
 
 - `overwrite` (bool) __Overwrite__ - Replace the current tag ID if it already exists
 
@@ -2102,7 +2932,7 @@ Calculate the bounding box from the tag content and set it in the Layout attribu
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags receive BBox (tag-name pattern or a template).
 
 - `overwrite` (bool) __Overwrite__ - Replace the current bounding box if it already exists
 
@@ -2130,15 +2960,15 @@ Set an alternative description for the tag. These text alternatives are crucial 
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags receive Alt (tag-name pattern or a template).
 
 - `alt_type` (int) __Alternative Description__ - Define a source for detecting the alternative text
 
-  - __0__  - Define the Custom Alternative text
-  - __1__  - Use text from the first matching tag above
-  - __2__  - Use text from the first matching tag below
-  - __3__  - Use tag text
-  - __4__  - Use tag text and Contents for annotations
+  - __0__  - Set Alt from the custom alternative text parameter.
+  - __1__  - Set Alt or Contents from the nearest matching tag above in reading order.
+  - __2__  - Set Alt or Contents from the nearest matching tag below in reading order.
+  - __3__  - Set Alt from the tag’s own text content.
+  - __4__  - Set Alt from tag text, using annotation Contents when present.
 
 
 - `custom_text` (string) __Custom Alternative__ - Enter custom text for the alternative description
@@ -2183,12 +3013,12 @@ Set a replacement text for the content, providing an equivalent text representat
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags receive ActualText (tag-name pattern or a template).
 
 - `actual_type` (int) __Actual Text__ - Define a source for detecting the replacement text
 
-  - __0__  - Custom actual text
-  - __1__  - Use the associated tag content
+  - __0__  - Set ActualText from the custom text parameter.
+  - __1__  - Build the Summary or ActualText from related tag content.
 
 
 - `custom_text` (string) __Custom__ - Enter custom actual text as the replacement text
@@ -2227,7 +3057,7 @@ Fix incorrect placement attributes for specified tags
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags are updated (tag-name pattern or a template).
 
 #### example:
 ```
@@ -2245,7 +3075,7 @@ Fix incorrect placement attributes for specified tags
 
 `fix_document_tag`
 
-Fix the document tag
+Ensures a single top-level Document tag wraps all structure-tree children, as required for PDF 1.7.
 
 #### example:
 ```
@@ -2253,56 +3083,11 @@ Fix the document tag
     "name": "fix_document_tag"
 }
 ```
-### Fix List Tag
-
-`fix_list_tag`
-
-Fix PDF/UA list structure issues for List (L) and its list items
-
-#### params:
-
-- `tag_names` (tag) __Tags__ - Specify the list tags using a ECMAScript regular expression or define them by template
-
-- `flatten_list` (bool) __Flatten List Structure__ - Convert the list hierarchy (L->Div, LI->Div) to flatten incorrectly formatted lists
-
-- `join_captions` (bool) __Join Captions__ - Merge multiple Caption elements under one list into a single Caption
-
-- `fix_nested` (string) __Fix Invalid Nesting__ - Resolve issues with disallowed tags nested within list
-
-  - __none__  - Keep invalid nested content unchanged
-  - __move__  - Move unsupported children out of L and normalize LI children into LBody
-  - __artifact__  - Artifact invalid nested content and remove invalid structure nodes
-
-
-#### example:
-```
-{
-    "name": "fix_list_tag",
-    "params": [
-        {
-            "name": "tag_names",
-            "value": "^L$"
-        },
-        {
-            "name": "flatten_list",
-            "value": false
-        },
-        {
-            "name": "join_captions",
-            "value": false
-        },
-        {
-            "name": "fix_nested",
-            "value": "none"
-        }
-    ]
-}
-```
 ### Fix Link Tag
 
 `fix_link_tag`
 
-Fix link(Link) tag errors
+Repair Link tags with GoTo link annotations: cleans link text, finds the destination on the target page, and updates the view destination (XYZ fit with zoom and padding). Optionally sets the structure destination (/SD) on PDF 2.0+.
 
 #### params:
 
@@ -2315,6 +3100,8 @@ Fix link(Link) tag errors
 - `bbox_padding_y_top` (float) __Top Padding__ - Adjust vertical padding (Y axis) for the top edge of the destination
 
 - `overwrite` (bool) __Overwrite__ - Replace the current destination if it already exists
+
+- `set_structure_dest` (bool) __Set Structure Destination__ - On PDF 2.0+, set /SD on the Link GoTo to the structure element nearest the view destination (recommended for PDF/UA-2)
 
 #### example:
 ```
@@ -2340,6 +3127,10 @@ Fix link(Link) tag errors
         {
             "name": "overwrite",
             "value": false
+        },
+        {
+            "name": "set_structure_dest",
+            "value": true
         }
     ]
 }
@@ -2348,34 +3139,27 @@ Fix link(Link) tag errors
 
 `remove_tag_data`
 
-Remove properties from the defined tags
+Clear selected properties (such as Alt, ActualText, Lang, or ID) from matched tags.
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags are cleaned (tag-name pattern or a template).
 
-- `accept_alternate_desc` (bool) __Remove Alternate Description__ - Remove Alt key
+- `accept_alternate_desc` (bool) __Remove Alternate Description__ - Remove Alt (alternate description).
 
 - `accept_actual_text` (bool) __Remove Actual Text__ - Remove Replacement Text, ActualText key
 
-- `accept_expansion_text` (bool) __Remove Expansion Text__ - Remove the E key
+- `accept_expansion_text` (bool) __Remove Expansion Text__ - Remove expansion text (E) from matched tags.
 
-- `accept_id` (bool) __Remove ID__ - Remove the ID key
+- `accept_id` (bool) __Remove ID__ - Remove the ID from matched tags.
 
-- `accept_lang` (bool) __Remove Language__ - Remove the Lang key
+- `accept_lang` (bool) __Remove Language__ - Remove the language (Lang) from matched tags.
 
-- `accept_title` (bool) __Remove Title__ - Remove the T key
+- `accept_title` (bool) __Remove Title__ - Remove the title (T) from matched tags.
 
-- `owner` (string) __Remove Attribute Owner__ - Remove standard attribute owners. If no attribute name is specified, all attributes in the group will be removed
+- `owner` (tag_attribute_owner) __Remove Attribute Owner__ - Remove attributes for this owner (O). Standard owners come from the PDF grammar; you can also type a custom owner. If Name is empty, all attributes for the owner are removed.
 
-  - __None__  - None
-  - __Layout__  - Layout Attributes governing the layout of content
-  - __List__  - List Attributes governing the numbering of lists
-  - __PrintField__  - PrintField Attributes governing Form structure elements for non-interactive form fields
-  - __Table__  - Table Attributes governing the organisation of cells in tables
-
-
-- `name` (string) __Remove Attribute Name__ - Remove a specific attribute by name. For example Headers from the previously defined Attribute Owner
+- `name` (tag_attribute_name) __Remove Attribute Name__ - Remove a specific attribute by name. For example Headers from the previously defined Attribute Owner
 
 #### example:
 ```
@@ -2412,7 +3196,7 @@ Remove properties from the defined tags
         },
         {
             "name": "owner",
-            "value": "List"
+            "value": ""
         },
         {
             "name": "name",
@@ -2425,33 +3209,28 @@ Remove properties from the defined tags
 
 `set_structure_attribute`
 
-Set standard structure attributes for tags. Each attribute object has an owner
+Set standard structure attributes for tags. Each attribute object has an owner (Layout, Table, Artifact, export formats, …).
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which tags receive the attribute (tag-name pattern or a template).
+
+- `owner` (tag_attribute_owner) __Owner__ - Attribute owner (O entry). Standard owners come from the PDF grammar; on PDF 2.0 you can also use ARIA-1.1, CSS-2, or HTML-5.00.
+
+- `name` (tag_attribute_name) __Name__ - Attribute key within the owner dictionary.
+
+- `value_type` (tag_attribute_type) __Value Type__ - Value type: string, name, number, array, or bool (element types for array inferred from the value syntax).
+
+  - __string__  - Store the attribute value as a PDF string.
+  - __name__  - Store the attribute value as a PDF name.
+  - __array__  - Store the attribute value as a PDF array. Parse numbers, quoted strings, and /Names from the Value field. Optional outer [ ] around the list is accepted.
+  - __number__  - Store the attribute value as a PDF number.
+  - __bool__  - Store the attribute value as a PDF boolean (true or false).
+
+
+- `value` (tag_attribute_value) __Value__ - Attribute value. For array type use comma-separated items: 0,0,100,200 or [10,20,150,200] or "id1","id2" or /Solid,/Dashed. For bool use true or false.
 
 - `overwrite` (bool) __Overwrite__ - Replace the current attribute if it already exists
-
-- `owner` (string) __Owner__ - Specify the standard attribute owner
-
-  - __Layout__  - Layout Attributes governing the layout of content
-  - __List__  - List Attributes governing the numbering of lists
-  - __PrintField__  - PrintField Attributes governing Form structure elements for non-interactive form fields
-  - __Table__  - Table Attributes governing the organisation of cells in tables
-
-
-- `name` (string) __Name__ - Specify the attribute name
-
-- `value` (string) __Value__ - Specify the attribute value
-
-- `value_type` (string) __Value Type__ - Specify the attribute value type
-
-  - __string__  - string
-  - __name__  - name
-  - __array__  - array
-  - __number__  - number
-
 
 #### example:
 ```
@@ -2463,69 +3242,70 @@ Set standard structure attributes for tags. Each attribute object has an owner
             "value": ".*"
         },
         {
-            "name": "overwrite",
-            "value": false
-        },
-        {
             "name": "owner",
-            "value": "Table"
+            "value": ""
         },
         {
             "name": "name",
             "value": ""
         },
         {
+            "name": "value_type",
+            "value": "string"
+        },
+        {
             "name": "value",
             "value": ""
         },
         {
-            "name": "value_type",
-            "value": "name"
+            "name": "overwrite",
+            "value": false
         }
     ]
 }
 ```
-### Set List Numbering
+### Fix Spaces
 
-`set_list_attribute`
+`fix_structure_spaces`
 
-Attributes governing the numbering of lists
+Add missing or resolve duplicate white spaces within a structure element
 
 #### params:
 
-- `tag_names` (tag) __Tags__ - Specify the List tags using a ECMAScript regular expression or define them by template tag_update
+- `tag_names` (tag) __Tags__ - Which structure tags to process (tag-name pattern or a template).
 
-- `list_numbering` (string) __List Numbering__ - The numbering system used to generate the content of the Lbl (Label) elements in an autonumbered list, or the symbol used to identify each item in an unnumbered list.
+- `add_missing_spaces` (bool) __Add Missing Spaces__ - Identify words in the structure and add missing spaces
 
-  - __None__  - None - Lbl elements (if present) contain arbitrary text not subject to any numbering scheme
-  - __Disc__  - Disc - Solid circular bullet
-  - __Circle__  - Circle - Open circular bullet
-  - __Square__  - Square - Solid square bullet
-  - __Decimal__  - Decimal - Decimal arabic numerals (1–9, 10–99, …)
-  - __UpperRoman__  - UpperRoman - Uppercase roman numerals (I, II, III, IV, …)
-  - __LowerRoman__  - LowerRoman - Lowercase roman numerals (i, ii, iii, iv, …)
-  - __UpperAlpha__  - UpperAlpha - Uppercase letters (A, B, C, …)
-  - __LowerAlpha__  - LowerAlpha - Lowercase letters (a, b, c, …)
+- `remove_unnecessary_spaces` (bool) __Remove Unnecessary Spaces__ - Remove duplicate spaces after words and leading or trailing whitespace at tag boundaries
 
+- `artifact_unnecessary_spaces` (bool) __Artifact Unnecessary Spaces__ - Mark duplicate spaces as artifacts
 
-- `overwrite` (bool) __Overwrite__ - Replace the current list numbering attribute if it already exists
+- `inline_space_tags` (string) __Inline Space Tags__ - Pipe-separated inline structure types (Span, Link, Em, …) that keep or receive a word separator at boundaries with neighboring content in the same parent /K array. Empty disables inline boundary handling.
 
 #### example:
 ```
 {
-    "name": "set_list_attribute",
+    "name": "fix_structure_spaces",
     "params": [
         {
             "name": "tag_names",
-            "value": "^L$"
+            "value": ".*"
         },
         {
-            "name": "list_numbering",
-            "value": "None"
+            "name": "add_missing_spaces",
+            "value": true
         },
         {
-            "name": "overwrite",
+            "name": "remove_unnecessary_spaces",
             "value": false
+        },
+        {
+            "name": "artifact_unnecessary_spaces",
+            "value": true
+        },
+        {
+            "name": "inline_space_tags",
+            "value": "Span|Quote|Note|Reference|BibEntry|Code|Link|Annot|Ruby|Warichu|Em|Strong|Form"
         }
     ]
 }

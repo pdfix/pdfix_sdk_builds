@@ -15,7 +15,6 @@ Global switches that apply across tagging and pagemap (RTL, Form XObject handlin
 | key | type | value |
 | - | - | - |
 | `rtl` | bool | False |
-| `substructure_form_xobject` | bool | True |
 | `page_tag` | string | NonStruct |
 | `debug_pagemap_stop` | string |  |
 
@@ -25,7 +24,6 @@ Example:
   "template": {
     "settings": {
       "rtl": false,
-      "substructure_form_xobject": true,
       "page_tag": "NonStruct",
       "debug_pagemap_stop": ""
     }
@@ -44,7 +42,8 @@ Example:
 | `preflight_artifact_w4` | `1` | For text, weight of font-size difference; for graphics, weight of height mismatch between samples. |
 | `preflight_artifact_w5` | `1` | Weight of numeric token / page-index stride consistency when matching running heads that include page numbers. |
 | `preflight_artifact_distance` | `0.7` | DBSCAN epsilon on the weighted preflight distance between header/footer or artifact samples across pages (same units as multivariate_distance output from alignment, size, and page-number terms). |
-| `preflight_artifact_cluster_points` | `2` | Minimum DBSCAN cluster size (number of page samples) to accept a repeating header, footer, or artifact stripe. If 0, the engine uses about num_pages/10 as the default minimum. |
+| `preflight_artifact_cluster_points` | `2` | Minimum DBSCAN cluster size (number of page samples) to accept a repeating header, footer, or artifact stripe. If 0, the engine uses about one tenth of the preflighted pages as the default minimum. |
+| `preflight_max_pages` | `200` | Maximum number of pages the document preflight processes. A longer document is sampled: evenly spaced pages, each together with the next page, so odd and even pages are both covered. If 0, all pages are processed. |
 | `concurrent_threads` | `0` | Worker thread count for parallel pagemap steps (e.g. distance-matrix fills in image/label/section clustering). 0 lets the runtime pick an implementation default; 1 disables parallelism. |
 | `text_only` | `0` | If 1, pagemap skips vector line/rect extension and graphic-object layout passes; only text extraction and text-driven structure run. |
 | `rotation_detect` | `1` | If 1 (or during preflight), logical page rotation is detected from content and the working page rotation may be adjusted for reading order. |
@@ -103,8 +102,13 @@ Example:
 | `word_overlap` | `0.9` | Minimum overlap percentage (0-1) required between bounding boxes to consider words as duplicates. A word must cover at least this percentage of another word's area to be considered overlapping. |
 | `text_line_baseline_ratio` | `0.1` | Maximum baseline shift. Value multiplies minimal font. Baseline shift moves individual characters up or down in relation to other text on the same line. |
 | `text_line_insert_elem_ratio` | `0.5` | Maximum vertical shift/overlap ratio allowed when inserting an element into a text line. The value is multiplied by the minimum font size. |
+| `text_line_detect_underline` | `1` | When 1, detect underlines from strokes below the text baseline. When 0, that detection is skipped. Strokes stay ordinary lines and no underline Span is created. Strikeout, subscript, and superscript detection are not affected. |
+| `text_line_detect_strikeout` | `1` | When 1, detect strikeouts from strokes through the text body. When 0, that detection is skipped. Strokes stay ordinary lines and no strikeout Span is created. Underline, subscript, and superscript detection are not affected. |
 | `text_line_underline_distance` | `2.6` | Distance of the underline line and text baseline. Size in points. |
 | `text_line_underline_char_distance_ratio` | `0.1` | Distance of the underline line start/end point and character bounding box. The value is multiplied by line font size. Size in points. |
+| `text_line_strikeout_min_ratio` | `0.15` | Lower edge of the vertical band (as a ratio of line font size above the text baseline) where a horizontal stroke still counts as strikeout. |
+| `text_line_strikeout_max_ratio` | `0.75` | Upper edge of the vertical band (as a ratio of line font size above the text baseline) where a horizontal stroke still counts as strikeout. |
+| `text_line_strikeout_char_distance_ratio` | `0.1` | Distance of the strikeout line start/end point and character bounding box. The value is multiplied by line font size. |
 | `text_line_superscript_detect` | `1` | If 1, the engine attempts to detect and merge superscript words into the same line when they are close enough to the baseline and horizontally near their main word. If 0, no special handling for superscripts is applied; all words are treated as part of the same line based on regular spacing rules. |
 | `text_line_superscript_shift_ratio` | `0.5` | Maximum vertical baseline shift allowed for a word to be considered a superscript, defined as a ratio of the maximum font size. |
 | `text_line_subscript_shift_ratio` | `0.4` | Maximum vertical baseline shift allowed for a word to be considered a subscript, defined as a ratio of the maximum font size. |
@@ -153,6 +157,7 @@ Example:
 | `graphic_table_detect` | `1` | Master switch for automatically creating path-based (graphic) tables from vector lines and rectangles. It does not disable path-based row or column recognition inside an initial pde_table declared through element_create. |
 | `graphic_table_detect_row` | `1` | If 0, y-coordinates from path lines and rectangle edges are not used to build row bands for path-based (graphic) tables; if 1, horizontal rules contribute row structure. Together with text_table_detect_row: when graphic_table_detect_row is on and text_table_detect_row is off, adjacent cells with no graphic border (line or rectangle edge) between them are spanned into a rowspan. |
 | `graphic_table_detect_col` | `1` | If 0, x-coordinates from path lines and rectangle edges are not used to build column guides for path-based (graphic) tables; if 1, vertical rules contribute column structure. Together with text_table_detect_col: when graphic_table_detect_col is on and text_table_detect_col is off, adjacent cells with no graphic border (line or rectangle edge) between them are spanned into a colspan. |
+| `table_cell_background_coverage` | `0.85` | Fraction (0..1) of a cell's area that a solid path fill must cover (in a cell that also has text) before the fill is treated as cell background chrome and artifacted instead of tagged as a Figure. |
 | `graphic_table_alignment_distance` | `0.8` | Maximum alignment slack in points when path-derived table elements are scored as belonging to the same row or column grid. |
 | `graphic_table_split_w1` | `1` | Weight of paragraph-like text layout when deciding whether a graphic region should stay one table or be split. |
 | `graphic_table_split_w2` | `1` | Weight of horizontal alignment consistency in the same split-or-keep score. |
@@ -228,9 +233,9 @@ Example:
   "template": {
     "pagemap": [
       {
-        "graphic_table_image_w2": -1,
-        "graphic_table_split_similarity": 0.7,
-        "text_chunk_simple_distance": 0.4
+        "element_line_w1": 1,
+        "label_image_distance": "4",
+        "preflight_artifact_w3": 1
       }
     ]
   }
@@ -272,8 +277,8 @@ Example:
   "template": {
     "pagemap_regex": [
       {
-        "regex_letter_numbering": "^[\\[\\(]?[A-Za-z][\\)\\]\\.]$",
-        "regex_table_caption": "((^table)|(^tab\\.))"
+        "statement": "$if",
+        "regex_roman_numbering": "^[\\[\\(]?M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})[\\)\\]\\.]?$"
       }
     ]
   }
@@ -394,7 +399,7 @@ _keys and values:_
 
 ### text_line_update
 
-Runs per pde_text_line after line assembly: same keys as other *_update steps (flag, heading, label, word_space, split, splitter, …).
+Runs per pde_text_line after line assembly: same keys as other *_update steps (flag, heading, label, lang, actual_text, expansion, word_space, split, splitter, …).
 
 _keys and values:_
 - "[disable](#disable)" : false
@@ -820,17 +825,17 @@ _keys and values:_
 
 ### $eq
 
-Field equals the given literal (string, number, or bool).
+Field equals the given literal (string, number, bool, or rgb/bbox via another param field).
 
 - _type:_ comparison_operator
-- _types:_ ["[int](#int)", "[float](#float)", "[string](#string)", "[bool](#bool)"]
+- _types:_ ["[int](#int)", "[float](#float)", "[string](#string)", "[bool](#bool)", 'rgb']
 
 ### $ne
 
 Field differs from the given literal.
 
 - _type:_ comparison_operator
-- _types:_ ["[int](#int)", "[float](#float)", "[string](#string)", "[bool](#bool)"]
+- _types:_ ["[int](#int)", "[float](#float)", "[string](#string)", "[bool](#bool)", 'rgb']
 
 ### $lt
 
@@ -1094,7 +1099,7 @@ _params:_
   - "[children_tag_type](#children_tag_type)" 
 
   - "[is_standard_tag](#is_standard_tag)" 
-    - A value identifying whether the tag is a standard tag for detected PDF.
+
   - "[id](#id)" 
 
   - "[title](#title)" 
@@ -1110,6 +1115,10 @@ _params:_
   - "[text](#text)" 
 
   - "[children_num](#children_num)" 
+
+  - "[rd_index](#rd_index)" 
+
+  - "[parent_children_num](#parent_children_num)" 
 
   - "[object_num](#object_num)" 
 
@@ -1152,7 +1161,7 @@ _params:_
   - "[cell_scope](#cell_scope)" 
 
   - "[page_num](#page_num)" 
-    - 1-based index of the structure element page
+
 
 ### pdf_annot_params
 
@@ -1345,6 +1354,8 @@ _params:_
 
   - "[font_name](#font_name)" 
 
+  - "[font_color](#font_color)" 
+
   - "[text](#text)" 
 
   - "[cell_column](#cell_column)" 
@@ -1527,6 +1538,7 @@ _keys and values:_
 - "$page_min_font_size"
 - "$page_max_font_size"
 - "$page_rotation"
+- "$page_orientation"
 - "$page_rtl"
 - "$page_anchor"
 - "$doc_num_pages"
@@ -1577,6 +1589,14 @@ PDF /Rotate value in degrees for the page (typically 0, 90, 180, or 270).
 - _type:_ int
 - _values:_ 
   - `[0, 90, 180, 270]`
+
+### $page_orientation
+
+Displayed page orientation after /Rotate. Landscape when the rotated crop box is wider than tall, otherwise portrait.
+
+- _type:_ string
+- _values:_ 
+  - `['landscape', 'portrait']`
 
 ### $page_rtl
 
@@ -1632,8 +1652,11 @@ _keys and values:_
 - "[has_content](#has_content)"
 - "[has_annot](#has_annot)"
 - "[tag_type](#tag_type)"
+- "[role_mapped_tag_type](#role_mapped_tag_type)"
 - "[parent_tag_type](#parent_tag_type)"
 - "[children_tag_type](#children_tag_type)"
+- "[is_standard_tag](#is_standard_tag)"
+- "[page_num](#page_num)"
 - "[annot_type](#annot_type)"
 - "[contents](#contents)"
 - "[annot_flag](#annot_flag)"
@@ -1659,11 +1682,21 @@ _params:_
 - "[cell_scope](#cell_scope)"
 - "[col_num](#col_num)"
 - "[children_num](#children_num)"
+- "[rd_index](#rd_index)"
+- "[parent_children_num](#parent_children_num)"
 - "[object_num](#object_num)"
 - "[artifact](#artifact)"
 - "[mcid](#mcid)"
 - "[has_fill](#has_fill)"
 - "[fill_color](#fill_color)"
+_params:_
+  - "[red](#red)" 
+
+  - "[green](#green)" 
+
+  - "[blue](#blue)" 
+
+- "[font_color](#font_color)"
 _params:_
   - "[red](#red)" 
 
@@ -1808,6 +1841,20 @@ PDF structure type name or regex (e.g. Figure, P, .*).
 - _values:_ 
   - `['Annot', 'Art', 'Artifact', 'Aside', 'BibEntry', 'BlockQuote', 'Caption', 'Code', 'Div', 'Document', 'DocumentFragment', 'Em', 'FENote', 'Figure', 'Form', 'Formula', 'H', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'Index', 'L', 'Lbl', 'LBody', 'LI', 'Link', 'NonStruct', 'Note', 'P', 'Part', 'Private', 'Quote', 'RB', 'Reference', 'RP', 'RT', 'Ruby', 'Sect', 'Span', 'Strong', 'Sub', 'Table', 'TBody', 'TD', 'TFoot', 'TH', 'THead', 'Title', 'TOC', 'TOCI', 'TR', 'Warichu', 'WP', 'WT']`
 
+### is_standard_tag
+
+True when the tag is a standard structure type for the detected PDF (after RoleMap).
+
+- _type:_ bool
+- _values:_ 
+  - `['true', 'false']`
+
+### page_num
+
+1-based index of the page that owns this structure element.
+
+- _type:_ int
+
 ### annot_type
 
 PDF annotation subtype name (Link, Widget, Highlight, …) or regex; use .* to match all.
@@ -1916,6 +1963,18 @@ Direct child count: layout children for pde_*, or tag-tree children including OB
 
 - _type:_ int
 
+### rd_index
+
+Position (1-based) of the structure tag among all children of its parent (tags, marked content, annotations); the same numbering as Index of Move Tags.
+
+- _type:_ int
+
+### parent_children_num
+
+Number of children of the structure tag's parent (tags, marked content, annotations), counted like children_num.
+
+- _type:_ int
+
 ### object_num
 
 Number of low-level PDF objects (paths, text runs, images): merged into a layout element, or associated with a structure tag via MCID.
@@ -1947,6 +2006,17 @@ Indicates whether the object has a fill color applied.
 ### fill_color
 
 The RGB components of the object's fill (interior) color.
+
+- _type:_ rgb
+
+_keys and values:_
+- "[red](#red)"
+- "[green](#green)"
+- "[blue](#blue)"
+
+### font_color
+
+Dominant text fill RGB for the element. On text runs this is the text fill; on containers such as table cells it is the most frequent font_color among children.
 
 - _type:_ rgb
 
@@ -2016,7 +2086,7 @@ Pipe-separated property keys; duplicates sharing those keys collapse so only the
 
 - _type:_ string
 - _values:_ 
-  - `['type', 'width', 'height', 'left', 'right', 'top', 'bottom', 'bbox', 'font_size', 'font_name', 'text', 'fill_color', 'stroke_color', 'angle', 'alt', 'actual_text', 'flag', 'word_flag', 'text_line_flag', 'text_flag', 'lang', 'cell_column', 'cell_row', 'cell_column_span', 'cell_row_span', 'cell_scope', 'row_num', 'col_num']`
+  - `['type', 'width', 'height', 'left', 'right', 'top', 'bottom', 'bbox', 'font_size', 'font_name', 'text', 'fill_color', 'font_color', 'stroke_color', 'angle', 'alt', 'actual_text', 'flag', 'word_flag', 'text_line_flag', 'text_flag', 'lang', 'cell_column', 'cell_row', 'cell_column_span', 'cell_row_span', 'cell_scope', 'row_num', 'col_num']`
 
 ### word_space
 

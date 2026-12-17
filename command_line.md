@@ -38,6 +38,7 @@ Path to log file
 | [`batch`](#batch) | Process a PDF document using a configuration file and execute a sequence of actions.| 
 | [`make-accessible`](#make-accessible) | Makes PDF Accessible. Converts PDF to fully compliant PDF/UA.If you have image-only PDF, please use OCR command before.| 
 | [`add-tags`](#add-tags) | Add tags to PDF.| 
+| [`validate`](#validate) | Check the tag tree integrity and save an XML report| 
 | [`extract-data`](#extract-data) | Extract PDF data into JSON/XML| 
 | [`pdf2table`](#pdf2table) | Extracts tables detected in the PDF into CSV files.Output should point to the folder where separate CSV files will be saved.| 
 | [`pdf2txt`](#pdf2txt) | Extract text from PDF| 
@@ -45,6 +46,8 @@ Path to log file
 | [`extract-highlighted-text`](#extract-highlighted-text) | Extract highlighted text from PDF| 
 | [`pdf2html`](#pdf2html) | Converts PDF to HTML , output is the HTML file created during conversion.  All necessary files generated during the conversion are saved in the same folder as the output file.| 
 | [`pdf2json`](#pdf2json) | Extract PDF data into JSON| 
+| [`pdf2epub`](#pdf2epub) | Convert tagged PDF to EPUB 3| 
+| [`pdf2md`](#pdf2md) | Convert tagged PDF to Markdown| 
 | [`preflight`](#preflight) | Preflight document template and output the config| 
 | [`import-data`](#import-data) | Import form data from JSON| 
 | [`acroform2json`](#acroform2json) | Extract PDF Form Fields into JSON| 
@@ -129,6 +132,23 @@ _OPTIONS:_
   -c,--config-path TEXT       Layout template configuration file path.
   --preflight                 Preflight document template before processing
   --no-sequential-headings    Disable sequential headings checks
+```
+
+
+
+### `validate`
+Check the tag tree integrity and save an XML report
+
+
+
+_OPTIONS:_
+```
+  -i,--input TEXT             Path to the input PDF file to be processed.
+  -o,--output TEXT            Path to the output PDF file that will be generated.
+  -p,--password TEXT          Password used to open the input PDF (if encrypted).
+  --rules TEXT                Regular expression selecting the rules by their id
+  --maxfailures INT           Number of failed checks after which further ones are not counted (-1 no limit)
+  --maxfailuresdisplayed INT  Number of failed checks listed per rule (-1 no limit)
 ```
 
 
@@ -255,9 +275,15 @@ _OPTIONS:_
   --gray-background           use gray background and page padding.
   --no-page-render            do not render page.
   --export-fonts              exports embedded TrueType fonts into HTML using CSS3.
-  --preflight                 Preflight document template before processing
+  --reader BOOL               Reading view: set kHtmlReader. Does not force --no-external*. Independent of --type and --derivation-fallback-to-responsive. Accepts optional true|false.
+  --derivation-fallback-to-responsive BOOL
+when --type is Derivation and the PDF has no structure-tree content, use responsive HTML instead (PdfHtmlParams::derivation_fallback_to_responsive). Independent of --reader. Accepts optional true|false.
+  --reader-assets TEXT        directory with reader pack files (chrome/css/js/font); overrides embedded assets. Does not set kHtmlReader. Also readable via PDFIX_READER_ASSETS.
+  --preflight BOOL            Preflight document template before processing. Accepts optional true|false.
   --type ENUM:{0,1,2}         integer value defining the conversion type (0-Original content layout type, 1-Responsive content layout type, 2-Derivation)
   --format ENUM:{1,2}         integer value defining the image output format (1-PNG, 2-JPG)
+  --image-quality INT:INT in [1 - 100]
+JPEG quality (1-100)
 ```
 
 
@@ -274,6 +300,41 @@ _OPTIONS:_
   -p,--password TEXT          Password used to open the input PDF (if encrypted).
   -c,--config_path TEXT:FILE  Config file path
   --preflight                 Preflight document template before processing
+  -f,--flags INT              Conversion flags
+```
+
+
+
+### `pdf2epub`
+Convert tagged PDF to EPUB 3
+
+
+
+_OPTIONS:_
+```
+  -i,--input TEXT             Path to the input PDF file to be processed.
+  -o,--output TEXT            Path to the output PDF file that will be generated.
+  -p,--password TEXT          Password used to open the input PDF (if encrypted).
+  --image-format ENUM:{1,2}   Figure image format (1-PNG, 2-JPG)
+  --image-quality INT:INT in [1 - 100]
+JPEG quality (1-100)
+```
+
+
+
+### `pdf2md`
+Convert tagged PDF to Markdown
+
+
+
+_OPTIONS:_
+```
+  -i,--input TEXT             Path to the input PDF file to be processed.
+  -o,--output TEXT            Path to the output PDF file that will be generated.
+  -p,--password TEXT          Password used to open the input PDF (if encrypted).
+  --image-format ENUM:{1,2}   Figure image format (1-PNG, 2-JPG)
+  --image-quality INT:INT in [1 - 100]
+JPEG quality (1-100)
   -f,--flags INT              Conversion flags
 ```
 
@@ -532,8 +593,8 @@ _OPTIONS:_
   -i,--input TEXT             Path to the input PDF file to be processed.
   -o,--output TEXT            Path to the output PDF file that will be generated.
   -p,--password TEXT          Password used to open the input PDF (if encrypted).
-  -f,--from INT               page number of first page to delete.
-  -t,--to INT                 page number of the last page to delete.
+  -f,--from INT               0-based index of the first page to delete.
+  -t,--to INT                 0-based index of the last page to delete.
 ```
 
 
@@ -549,9 +610,9 @@ _OPTIONS:_
   -o,--output TEXT            Path to the output PDF file that will be generated.
   -p,--password TEXT          Password used to open the input PDF (if encrypted).
   -s,--src TEXT:FILE          Source file
-  -a,--after INT              Page number after which pages will be inserted
-  -f,--from INT               Page number of first page to insert
-  -t,--to INT                 Page number of the last page to insert
+  -a,--after INT              0-based index of the page after which pages will be inserted
+  -f,--from INT               0-based index of the first page to insert
+  -t,--to INT                 0-based index of the last page to insert
 ```
 
 
